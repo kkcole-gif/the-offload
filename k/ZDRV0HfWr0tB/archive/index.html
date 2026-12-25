@@ -5,20 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Archive Kit</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
 <style>
 /* One phone column. Paper by day, night after seven, as the spec asks. Rose card shades by unit. */
 :root {
-  --bg: #F6F1E8; --bg2: #FFFFFF; --fg: #231A2B; --fg2: #4A3F4F; --mute: #7E7480; --line: rgba(35,26,43,.14);
+  --bg: #F5F1E9; --bg2: #FFFFFF; --fg: #1C1A16; --fg2: #3A3730; --mute: #675F53; --line: rgba(28,26,22,.16);
   --rose: #A8605A; --accent: #94524C;
   --u-source: #5E2E2A; --u-claim: #7A3F3A; --u-section: #94524C; --u-submission: #A8605A;
-  --display: 'DM Serif Display', Georgia, serif; --body: 'Libre Franklin', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display: 'Cormorant Garamond', Georgia, serif; --body: 'Libre Franklin', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
-:root[data-ground="night"] { --bg: #231A2B; --bg2: #2F2438; --fg: #F3ECE6; --fg2: #D5CBCF; --mute: #A69AA6; --line: rgba(243,236,230,.15); --accent: #E3A49C; }
+:root[data-ground="night"] { --bg: #1C1A16; --bg2: #2A2722; --fg: #F5F1E9; --fg2: #D9D1C3; --mute: #A39A8B; --line: rgba(245,241,233,.16); --accent: #E3A49C; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 600px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px; }
-.head { background: var(--u-section); color: #FFFFFF; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))); padding: calc(18px + env(safe-area-inset-top)) 20px 18px; display: grid; grid-template-columns: 1fr 92px; gap: 10px; align-items: end; }
+.head { background: var(--u-section); color: #FFFFFF; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))); padding: calc(18px + env(safe-area-inset-top)) 20px 18px; display: grid; grid-template-columns: 1fr; gap: 10px; align-items: end; }
 .head .brand { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .head h1 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 2px 0 2px; line-height: 1.05; }
 .head .sub { font-size: 14px; opacity: .92; }
@@ -70,9 +70,6 @@ pre { white-space: pre-wrap; font: 14.5px/1.5 var(--body); background: var(--bg)
 .rule { border-top: 1px solid var(--line); padding-top: 10px; }
 .rule b { font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; }
-.meet { position: fixed; inset: 0; background: rgba(35,26,43,.6); display: flex; align-items: flex-end; justify-content: center; padding: 16px; z-index: 5; }
-.meet .panel { max-width: 560px; width: 100%; }
-.meet img { width: 120px; align-self: center; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -80,12 +77,11 @@ pre { white-space: pre-wrap; font: 14.5px/1.5 var(--body); background: var(--bg)
 <div class="wrap">
   <div class="head">
     <div>
-      <div class="brand">Offload, for academics</div>
+      <div class="brand">The Offload, for academics</div>
       <h1>The Archive Kit</h1>
       <div class="sub">For academics with ADHD, from notes to submitted draft.</div>
       <div class="ed">First edition</div>
     </div>
-    <img id="archivist" src="../../../assets/squirrel-gliding.png" alt="The Archivist, a southern flying squirrel, gliding with a folded letter">
   </div>
 
   <div class="counts" aria-live="polite">
@@ -187,7 +183,7 @@ pre { white-space: pre-wrap; font: 14.5px/1.5 var(--body); background: var(--bg)
         <button type="button" class="ghost" data-fair="Ten minutes, any task">Ten minutes, any task</button>
         <button type="button" class="ghost" data-fair="Wrote the next step down">Write the next step down</button>
       </div>
-      <p class="note">This is the Archivist resting in her pocket. It is a rule, and it is not a failure.</p>
+      <p class="note">A day like this is covered by the rules. It is a rule, and it is not a failure.</p>
     </div>
     <div class="panel">
       <h2>Directions</h2>
@@ -213,14 +209,6 @@ pre { white-space: pre-wrap; font: 14.5px/1.5 var(--body); background: var(--bg)
   </section>
 </div>
 
-<div class="meet" id="meet" hidden>
-  <div class="panel">
-    <img src="../../../assets/squirrel-perched.png" alt="">
-    <h2>Meet the Archivist</h2>
-    <p>She tucks away every good source she finds, a quote here, a page number there. When the draft needs one, she glides straight back to it. No digging through forty open tabs.</p>
-    <div class="row"><button type="button" class="primary" id="meetOpen">Open the kit</button><button type="button" class="ghost" id="meetHide">Hide images</button></div>
-  </div>
-</div>
 
 <script>
 (function () {
@@ -235,9 +223,6 @@ ground(); setInterval(ground, 600000);
 
 /* images */
 if (store.get('noimg', false)) document.querySelectorAll('img').forEach(function (i) { i.hidden = true; });
-if (!store.get('met', false)) document.getElementById('meet').hidden = false;
-document.getElementById('meetOpen').addEventListener('click', function () { store.set('met', true); document.getElementById('meet').hidden = true; });
-document.getElementById('meetHide').addEventListener('click', function () { store.set('met', true); store.set('noimg', true); document.querySelectorAll('img').forEach(function (i) { i.hidden = true; }); document.getElementById('meet').hidden = true; });
 
 /* counts and log */
 var log = store.get('log', []);

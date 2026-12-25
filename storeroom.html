@@ -2,244 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The storeroom</title>
-<meta name="description" content="Everything the Offload kits use that does not come in the PDF, with links, grouped by kit, plus the books behind the studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The storeroom, The Offload</title>
+<meta name="description" content="Everything the kits use, chosen by the studio, with affiliate links disclosed.">
 <link rel="canonical" href="https://the-offload.com/storeroom.html">
-<meta property="og:title" content="The storeroom"><meta property="og:description" content="Everything the Offload kits use that does not come in the PDF, with links, grouped by kit, plus the books behind the studio."><meta property="og:url" content="https://the-offload.com/storeroom.html">
-<link rel="icon" type="image/png" href="assets/possum-face.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Libre+Franklin:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* One typeface with a temperament (Fraunces, soft and a little wonky) for everything that is read as a headline, Libre Franklin for running text. Night band hero with the day as a sideways strip and the animals at the end of it. No rail, no capitals, no mono. The dashed magnet circle from the fridge sheets is the one recurring mark. */
-:root {
-  --paper: #F3EEE6; --paper-2: #E9E2D6; --ink: #221C24; --ink-2: #4A4150; --mute: #857A8C; --rule: #D4CBD2;
-  --night: #231A2B; --night-2: #2E2338; --cream: #F3EDE4; --dust: #8F8396;
-  --plum: #3D2B4A; --teal: #1F5F68; --forest: #2F4A3E; --blush: #DDB6AF; --sage: #A9BBA9; --blush-deep: #A8605A;
-  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif; --body: 'Libre Franklin', system-ui, sans-serif;
-  --fs: 17px; --lh: 1.6; --measure: 62ch;
-}
-:root[data-size="large"] { --fs: 20px; --measure: 56ch; }
-:root[data-size="larger"] { --fs: 23px; --measure: 50ch; }
-:root[data-space="open"] { --lh: 1.95; }
-:root[data-images="off"] .pic, :root[data-images="off"] .animals { display: none; }
-*, *::before, *::after { box-sizing: border-box; }
-html { background: var(--paper); scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink-2); font-family: var(--body); font-size: var(--fs); line-height: var(--lh); -webkit-font-smoothing: antialiased; }
-a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--mute); }
-a:hover { text-decoration-color: var(--ink); }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blush-deep); outline-offset: 3px; }
-button { font: inherit; cursor: pointer; }
-p { max-width: var(--measure); margin: 0 0 1em; }
-p b { font-weight: 500; color: var(--ink); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1.08; margin: 0; text-wrap: balance; font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 72; }
-h2 { font-size: calc(var(--fs) * 2.4); margin-bottom: .5em; display: flex; align-items: center; gap: 14px; }
-h3 { font-size: calc(var(--fs) * 1.55); margin-bottom: .3em; }
-.btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 0; }
-.btn:hover { background: #000; }
-.btn.light { background: var(--cream); color: var(--night); }
-
-/* progress line */
-.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: transparent; z-index: 20; }
-.progress i { display: block; height: 100%; width: 0; background: var(--blush-deep); }
-.where { position: fixed; top: 10px; right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; color: var(--mute); background: var(--paper); padding: 4px 8px; border-radius: 999px; z-index: 20; }
-
-/* masthead */
-.mast { max-width: 1180px; margin: 0 auto; padding: 22px 24px 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wm { font-family: var(--display); font-size: 30px; color: var(--ink); text-decoration: none; font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 48; }
-.mast nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.mast nav a { font-size: 15px; text-decoration: none; color: var(--ink-2); }
-.mast nav a:hover { color: var(--ink); text-decoration: underline; }
-.rbtn { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 14px; color: var(--ink-2); }
-.rbtn[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.rpanel[hidden] { display: none; }
-.rpanel { max-width: 1180px; margin: 0 auto; padding: 0 24px 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-.rpanel button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 14px; color: var(--ink-2); }
-.rpanel button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-/* night */
-.night { background: var(--night); color: var(--cream); }
-.night-in { max-width: 1180px; margin: 0 auto; padding: 40px 24px 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr); gap: 36px; align-items: start; }
-.night h1 { color: var(--cream); font-size: clamp(38px, 5.4vw, 66px); max-width: 13ch; margin-bottom: 18px; }
-.night .lede { color: #CFC3C9; font-size: calc(var(--fs) * 1.05); max-width: 46ch; }
-.night .lede b { color: var(--cream); }
-.router { background: var(--night-2); border-radius: 18px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
-.router .qt { font-family: var(--display); font-size: 20px; color: var(--cream); }
-.router .opts { display: flex; gap: 8px; flex-wrap: wrap; }
-.router button { background: transparent; color: var(--cream); border: 1px solid rgba(243,237,228,.25); border-radius: 999px; padding: 9px 14px; font-size: 15px; }
-.router button[aria-pressed="true"] { background: var(--cream); color: var(--night); border-color: var(--cream); }
-.answer { padding-top: 6px; font-size: calc(var(--fs) * 1.02); color: var(--cream); min-height: 2.4em; }
-.answer a { color: var(--blush); text-decoration-color: var(--blush); }
-.answer b { color: var(--cream); font-weight: 500; }
-
-/* the day strip */
-.strip-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 0 0 24px; }
-.strip-lab { color: var(--dust); font-size: 14px; margin: 0 0 6px; }
-.strip { display: flex; align-items: flex-end; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0; }
-.strip::-webkit-scrollbar { height: 6px; } .strip::-webkit-scrollbar-thumb { background: rgba(243,237,228,.2); border-radius: 3px; }
-.hour { flex: 0 0 220px; scroll-snap-align: start; padding: 10px 18px 26px 0; margin-right: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 230px; text-decoration: none; color: var(--cream); }
-.hour:hover .s { color: #FFFFFF; }
-.hour .t { font-family: var(--display); font-size: 58px; line-height: 1; color: var(--cream); font-variation-settings: "SOFT" 90, "WONK" 1, "opsz" 96; letter-spacing: -.01em; }
-.hour .t small { font-size: 22px; margin-left: 4px; color: var(--dust); }
-.hour .s { font-size: 15px; color: #CFC3C9; line-height: 1.4; }
-.hour .k { margin-top: auto; font-size: 14px; color: var(--blush); }
-.hour.live .k { color: var(--sage); font-weight: 500; }
-.animals { flex: 0 0 auto; align-self: flex-end; display: flex; align-items: flex-end; padding: 0 24px 0 28px; }
-.animals img { display: block; height: 250px; width: auto; }
-.animals img + img { height: 280px; margin-left: -32px; }
-.animals img.sq { height: 150px; align-self: flex-start; margin: 0 0 0 6px; }
-
-/* body */
-.frame { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
-section { padding: 72px 0 0; }
-.kit { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; padding: 34px 36px 34px 28px; background: var(--paper-2); border-radius: 26px; margin: 44px 0 16px; position: relative; }
-.kit.field { color: #E9E1D8; }
-.kit.field h3, .kit.field .for, .kit.field p b { color: #FFFFFF; }
-.kit.field p { color: #E9E1D8; } .kit.field .spec { color: rgba(255,255,255,.62); }
-.kit.field a:not(.btn) { color: #FFFFFF; text-decoration-color: rgba(255,255,255,.5); }
-.kit.field .btn { background: #FFFFFF; color: var(--ink); }
-.kit.teal { background: var(--teal); } .kit.plum { background: var(--plum); } .kit.forest { background: var(--forest); } .kit.plum2 { background: #2E2338; } .kit.rose { background: #94524C; } .kit.animal { grid-template-columns: 280px minmax(0, 1fr); margin-top: 16px; } .kit.animal { align-items: center; } .kit.animal .pic.big { width: 280px; margin: 0; display: flex; justify-content: center; align-items: center; } .kit.animal .pic.big img { max-height: 240px; max-width: 100%; width: auto; height: auto; } .kit.animal img.tile { border-radius: 22px; max-height: 220px; } @media (max-width: 720px) { .kit.animal { grid-template-columns: 1fr; } .kit.animal .pic.big { width: 100%; } .kit.animal .pic.big img { max-height: 200px; } } .kit.rose p { color: #F6EFEA; }
-.kit .pic.big { width: 240px; margin-top: -70px; margin-bottom: -10px; overflow: visible; }
-.kit .pic.big img { filter: drop-shadow(0 18px 24px rgba(0,0,0,.25)); }
-.pic { width: 200px; max-width: 100%; overflow: hidden; }
-.pic.big { overflow: visible; }
-.pic img { display: block; width: 100%; height: auto; transform: translateY(104%); transition: transform .9s cubic-bezier(.2,.9,.25,1.15); }
-.pic.in img { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .pic img { transform: none; transition: none; } }
-.pic.up { margin-top: -22px; }
-.spec { font-size: 14px; color: var(--mute); margin: 0 0 12px; }
-.kit .for { font-family: var(--display); font-size: calc(var(--fs) * 1.2); color: var(--ink); margin-bottom: 10px; font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 24; }
-.parts { list-style: none; margin: 0; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.parts li { background: var(--paper-2); border-radius: 16px; padding: 18px 18px 16px; }
-.parts b { font-weight: 500; color: var(--ink); }
-.parts span { display: block; font-size: 15px; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
-.list { background: var(--paper-2); border-radius: 18px; padding: 22px 22px 20px; }
-.list h3 { margin-bottom: 8px; }
-.erow { display: flex; }
-.erow input { flex: 1; min-width: 0; border: 1px solid var(--rule); border-right: 0; border-radius: 999px 0 0 999px; background: #fff; padding: 11px 14px; font: inherit; font-size: 15px; color: var(--ink); }
-.erow button { background: var(--ink); color: var(--paper); border: 0; border-radius: 0 999px 999px 0; padding: 11px 16px; font-size: 15px; }
-
-/* storeroom and research */
-.store-group { margin-bottom: 36px; } .store-group h3 { margin-bottom: 4px; } .store-group .why { font-size: 15px; color: var(--mute); margin-bottom: 14px; }
-.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.item { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--ink-2); min-width: 0; }
-.item:hover { border-color: var(--ink); }
-.item b { font-weight: 500; color: var(--ink); font-size: calc(var(--fs) * .95); } .item span { font-size: 14px; line-height: 1.5; } .item .meta { font-size: 13px; color: var(--mute); }
-.disclosure { font-size: 14px; color: var(--mute); max-width: 64ch; }
-.part { background: var(--paper-2); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; max-width: 760px; } .part .n { display: none; } .part h3 { margin: 4px 0 6px; } .part p { font-size: 15px; margin: 0; }
-
-footer { margin-top: 24px; }
-.foot-in { max-width: 1180px; margin: 0 auto; padding: 22px 24px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--mute); }
-
-@media (max-width: 860px) {
-  .night-in { grid-template-columns: 1fr; }
-  .kit { grid-template-columns: 1fr !important; gap: 14px; padding: 24px 22px; margin-top: 60px; }
-  .pic { width: 150px; } .pic.up { margin-top: 0; } .kit .pic.big { width: 170px; margin-top: -70px; }
-  .two { grid-template-columns: 1fr; }
-  .hour { flex-basis: 190px; } .hour .t { font-size: 48px; }
-  .animals img { height: 190px; } .animals img + img { height: 215px; } .animals img.sq { height: 110px; }
-}
-</style>
+<meta property="og:title" content="The storeroom, The Offload"><meta property="og:description" content="Everything the kits use, chosen by the studio, with affiliate links disclosed."><meta property="og:url" content="https://the-offload.com/storeroom.html"><meta property="og:image" content="https://the-offload.com/assets/share.png">
+<link rel="icon" type="image/svg+xml" href="assets/offload-icon.svg"><link rel="apple-touch-icon" href="assets/offload-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"><i></i></div><div class="where" id="where" aria-live="polite"></div>
-<header class="mast">
-  <a class="wm" href="index.html">Offload</a>
-  <nav><a href="index.html#kits">Kits</a> <a href="storeroom.html" style="text-decoration:underline">Storeroom</a> <a href="research.html">Research</a> <a href="partners.html">Partners</a> <a href="index.html#list">The list</a><button type="button" class="rbtn" id="rbtn" aria-expanded="false" aria-controls="rpanel">Reading</button></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="in">
+  <div class="mast">
+    <a class="wm" href="index.html"><img src="assets/offload-icon.svg" alt="">The Offload</a>
+    <nav aria-label="Main"><a href="index.html#kits">Kits</a><a href="hard-day/index.html">The Hard Day Kit</a><a href="storeroom.html" aria-current=page>Storeroom</a><a href="research.html">Research</a><a href="partners.html">Partners</a><a href="index.html#list">The list</a><button type="button" class="rbtn" id="rbtn" aria-expanded="false" aria-controls="rpanel">Reading</button></nav>
+  </div>
+  <div class="rpanel" id="rpanel" hidden><button type="button" data-pref="size:large">Larger text</button><button type="button" data-pref="size:larger">Largest text</button><button type="button" data-pref="space:open">More space between lines</button></div>
 </header>
-<div class="rpanel" id="rpanel" hidden>
-  <button type="button" data-pref="size:large">Larger text</button><button type="button" data-pref="size:larger">Largest text</button><button type="button" data-pref="space:open">More space between lines</button><button type="button" data-pref="images:off">Hide images</button>
-</div>
+<main id="main">
+<div class="in page">
 
-<main class="frame">
-
-<section id="agency" data-name="The Agency">
-  <h2>The storeroom</h2>
+<section id="agency">
+  <h1 style="margin-bottom:26px">The storeroom</h1>
   <p class="disclosure">These are Amazon affiliate links. If you buy through them the studio earns a small commission at no cost to you. Every item was chosen for a rating of 4.6 or higher with a large number of reviews, checked in October 2026. Anything equivalent from your own shelves works the same.</p>
   <div class="store-group" style="margin-top: 28px">
     <h3>For The Book Detective Agency</h3>
     <div class="why">The four things the kit asks you to supply, then the printing, then the desk. The books by the eight authors on the letters page are on <a href="https://thebookdetectiveagency.com/supplies.html">the Agency's own storeroom</a>.</div>
     <div class="items">
-<a class="item" href="https://www.amazon.com/dp/B00V5ZITES?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Sand timer, 10 minute</b><span>The whole game runs on it. Glass, no buttons, no beeping.</span></a><a class="item" href="https://www.amazon.com/dp/B00C31AG9Y?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>1 inch binder</b><span>With a clear front pocket for the badge stack. One per detective.</span></a><a class="item" href="https://www.amazon.com/dp/B01GIJLSGG?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Three hole punch</b><span>The detective punches their own files.</span></a><a class="item" href="https://www.amazon.com/dp/B088KBP4TQ?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Letter paper and envelopes</b><span>For the author letters.</span></a><a class="item" href="https://www.amazon.com/dp/B003A2I5T8?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>White cardstock, 65 lb</b><span>For the prompt cards.</span></a><a class="item" href="https://www.amazon.com/dp/B00006IC8F?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Sheet protectors, heavyweight</b><span>For the badge page and the rules page.</span></a><a class="item" href="https://www.amazon.com/dp/B000QE2H6A?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Ticonderoga pencils</b><span>Soft lead, erases clean.</span></a><a class="item" href="https://www.amazon.com/dp/B000YJKP70?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Fine line washable markers</b><span>For the evidence drawing on every case file.</span></a>
+<a class="item" href="https://www.amazon.com/dp/B00V5ZITES" rel="sponsored noopener" target="_blank"><b>Sand timer, 10 minute</b><span>The whole game runs on it. Glass, no buttons, no beeping.</span></a><a class="item" href="https://www.amazon.com/dp/B00C31AG9Y" rel="sponsored noopener" target="_blank"><b>1 inch binder</b><span>With a clear front pocket for the badge stack. One per detective.</span></a><a class="item" href="https://www.amazon.com/dp/B01GIJLSGG" rel="sponsored noopener" target="_blank"><b>Three hole punch</b><span>The detective punches their own files.</span></a><a class="item" href="https://www.amazon.com/dp/B088KBP4TQ" rel="sponsored noopener" target="_blank"><b>Letter paper and envelopes</b><span>For the author letters.</span></a><a class="item" href="https://www.amazon.com/dp/B003A2I5T8" rel="sponsored noopener" target="_blank"><b>White cardstock, 65 lb</b><span>For the prompt cards.</span></a><a class="item" href="https://www.amazon.com/dp/B00006IC8F" rel="sponsored noopener" target="_blank"><b>Sheet protectors, heavyweight</b><span>For the badge page and the rules page.</span></a><a class="item" href="https://www.amazon.com/dp/B000QE2H6A" rel="sponsored noopener" target="_blank"><b>Ticonderoga pencils</b><span>Soft lead, erases clean.</span></a><a class="item" href="https://www.amazon.com/dp/B000YJKP70" rel="sponsored noopener" target="_blank"><b>Fine line washable markers</b><span>For the evidence drawing on every case file.</span></a>
     </div>
   </div>
 </section>
 
-<section id="hardday" data-name="The Hard Day Kit">
+<section id="hardday">
   <div class="store-group">
-    <h3>For The Hard Day Kit</h3>
+    <h3>For the Hard Day Kit</h3>
     <div class="why">The kit is a phone page and two sheets for the fridge. These are the things the cards assume are in the house.</div>
     <div class="items">
-<a class="item" href="https://www.amazon.com/dp/B0D62SNVLV?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Magnetic weekly whiteboard for the fridge</b><span>Where the Household Sheet and the week live. The house reads it so you do not have to hold it.</span></a><a class="item" href="https://www.amazon.com/dp/B0CCNX29CG?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Magnetic clips, 12</b><span>For the rules page and the bedtime card on the fridge door.</span></a><a class="item" href="https://www.amazon.com/dp/B000J0B2YY?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Dry erase markers, fine</b><span>For the whiteboard. Fine tip, so the week fits.</span></a><a class="item" href="https://www.amazon.com/dp/B0049C2S32?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Half sheet pan</b><span>The one-pan dinner the 5:40 card assumes.</span></a><a class="item" href="https://www.amazon.com/dp/B07HRRV96C?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Glass containers with lids, 10</b><span>For the batch that happens on a good day and feeds a hard one.</span></a><a class="item" href="https://www.amazon.com/dp/B0C29B22V3?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Amber night light, 2</b><span>The 7:15 card says lower the lights. This is the light to lower to.</span></a><a class="item" href="https://www.amazon.com/dp/B00006IC8F?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Sheet protectors, heavyweight</b><span>For the Household Sheet, so it survives the fridge.</span></a>
+<a class="item" href="https://www.amazon.com/dp/B0D62SNVLV" rel="sponsored noopener" target="_blank"><b>Magnetic weekly whiteboard for the fridge</b><span>Where the Household Sheet and the week live. The house reads it so you do not have to hold it.</span></a><a class="item" href="https://www.amazon.com/dp/B0CCNX29CG" rel="sponsored noopener" target="_blank"><b>Magnetic clips, 12</b><span>For the rules page and the bedtime card on the fridge door.</span></a><a class="item" href="https://www.amazon.com/dp/B000J0B2YY" rel="sponsored noopener" target="_blank"><b>Dry erase markers, fine</b><span>For the whiteboard. Fine tip, so the week fits.</span></a><a class="item" href="https://www.amazon.com/dp/B0049C2S32" rel="sponsored noopener" target="_blank"><b>Half sheet pan</b><span>The one-pan dinner the 5:40 card assumes.</span></a><a class="item" href="https://www.amazon.com/dp/B07HRRV96C" rel="sponsored noopener" target="_blank"><b>Glass containers with lids, 10</b><span>For the batch that happens on a good day and feeds a hard one.</span></a><a class="item" href="https://www.amazon.com/dp/B0C29B22V3" rel="sponsored noopener" target="_blank"><b>Amber night light, 2</b><span>The 7:15 card says lower the lights. This is the light to lower to.</span></a><a class="item" href="https://www.amazon.com/dp/B00006IC8F" rel="sponsored noopener" target="_blank"><b>Sheet protectors, heavyweight</b><span>For the Household Sheet, so it survives the fridge.</span></a>
     </div>
   </div>
 </section>
 
-<section id="books" data-name="The books">
+<section id="books">
   <div class="store-group">
     <h3>The books behind the studio</h3>
     <div class="why">Four books the kits owe something to, and one on how reading works. The library has every one.</div>
     <div class="items">
-<a class="item" href="https://www.amazon.com/dp/1668053164?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>The ADHD Field Guide for Adults</b><span>Cate Osborn and Erik Gude, 2026. Organized by situation, candid, and the model for the Hard Day Kit’s cards.</span></a><a class="item" href="https://www.amazon.com/dp/B09Q9WXPGV?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>How to Keep House While Drowning</b><span>KC Davis. Care tasks are morally neutral. The reset sheet comes from here.</span></a><a class="item" href="https://www.amazon.com/dp/0399178740?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>ADHD 2.0</b><span>Hallowell and Ratey. The mechanism paragraphs on the cards lean on it.</span></a><a class="item" href="https://www.amazon.com/dp/B0C7LH7H2J?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>Dirty Laundry</b><span>Richard Pink and Roxanne Emery. On the shame, which the kits are built to leave out.</span></a><a class="item" href="https://www.amazon.com/dp/1119301378?tag=[YOUR-TAG]" rel="sponsored noopener" target="_blank"><b>The Reading Mind</b><span>Daniel Willingham. How reading works in the head, for the grown-up who wants to know why the Agency’s cards do what they do.</span></a>
+<a class="item" href="https://www.amazon.com/dp/1668053164" rel="sponsored noopener" target="_blank"><b>The ADHD Field Guide for Adults</b><span>Cate Osborn and Erik Gude, 2026. Organized by situation, candid, and the model for the Hard Day Kit’s cards.</span></a><a class="item" href="https://www.amazon.com/dp/B09Q9WXPGV" rel="sponsored noopener" target="_blank"><b>How to Keep House While Drowning</b><span>KC Davis. Care tasks are morally neutral. The reset sheet comes from here.</span></a><a class="item" href="https://www.amazon.com/dp/0399178740" rel="sponsored noopener" target="_blank"><b>ADHD 2.0</b><span>Hallowell and Ratey. The mechanism paragraphs on the cards lean on it.</span></a><a class="item" href="https://www.amazon.com/dp/B0C7LH7H2J" rel="sponsored noopener" target="_blank"><b>Dirty Laundry</b><span>Richard Pink and Roxanne Emery. On the shame, which the kits are built to leave out.</span></a><a class="item" href="https://www.amazon.com/dp/1119301378" rel="sponsored noopener" target="_blank"><b>The Reading Mind</b><span>Daniel Willingham. How reading works in the head, for the grown-up who wants to know why the Agency’s cards do what they do.</span></a>
     </div>
   </div>
   <p class="disclosure">Prices and availability change. If a link breaks, the item name is enough to find an equivalent.</p>
 </section>
 
+</div>
 </main>
-<footer><div class="foot-in"><span>Offload, a studio in Raleigh, North Carolina. hi@the-offload.com</span><span><a href="https://thebookdetectiveagency.com">The Book Detective Agency</a></span></div></footer>
-<script>
-(function () {
-  var root = document.documentElement;
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var prefs = { size: get('ol-size') || 'base', space: get('ol-space') || 'base', images: get('ol-images') || 'on' };
-  function apply() {
-    root.setAttribute('data-size', prefs.size); root.setAttribute('data-space', prefs.space); root.setAttribute('data-images', prefs.images);
-    document.querySelectorAll('[data-pref]').forEach(function (b) { var p = b.getAttribute('data-pref').split(':'); b.setAttribute('aria-pressed', prefs[p[0]] === p[1] ? 'true' : 'false'); });
-  }
-  document.querySelectorAll('[data-pref]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var p = b.getAttribute('data-pref').split(':');
-      if (p[0] === 'size') prefs.size = prefs.size === p[1] ? 'base' : p[1];
-      if (p[0] === 'space') prefs.space = prefs.space === 'open' ? 'base' : 'open';
-      if (p[0] === 'images') prefs.images = prefs.images === 'off' ? 'on' : 'off';
-      set('ol-size', prefs.size); set('ol-space', prefs.space); set('ol-images', prefs.images); apply();
-    });
-  });
-  apply();
-  var rb = document.getElementById('rbtn'), rp = document.getElementById('rpanel');
-  if (rb && rp) { rb.addEventListener('click', function () { var open = rb.getAttribute('aria-expanded') === 'true'; rb.setAttribute('aria-expanded', open ? 'false' : 'true'); rp.hidden = open; }); }
-  var secs = Array.prototype.slice.call(document.querySelectorAll('section[data-name]')), bar = document.querySelector('.progress i'), where = document.getElementById('where');
-  function mark() {
-    var h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
-    if (bar) bar.style.width = (max > 0 ? Math.min(100, sc / max * 100) : 0) + '%';
-    if (where && secs.length) { var cur = 0; secs.forEach(function (s, i) { if (s.offsetTop - 140 <= sc) cur = i; }); where.textContent = secs[cur].getAttribute('data-name') + ', ' + (cur + 1) + ' of ' + secs.length; }
-  }
-  window.addEventListener('scroll', mark, { passive: true }); mark();
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.35 });
-    document.querySelectorAll('.pic').forEach(function (p) { io.observe(p); });
-  } else { document.querySelectorAll('.pic').forEach(function (p) { p.classList.add('in'); }); }
-  var form = document.querySelector('form.erow');
-  if (form) form.addEventListener('submit', function (e) { if (form.getAttribute('action').indexOf('BEEHIIV') === 0) { e.preventDefault(); form.querySelector('button').textContent = 'List opens soon'; } });
-  document.querySelectorAll('a.hour[data-hour]').forEach(function (a) { a.addEventListener('click', function () { var inp = document.getElementById('email'); if (inp) inp.placeholder = 'your@email.com, for the ' + a.getAttribute('data-hour') + ' card'; }); });
-  var q = { who: null, when: null }, ans = document.getElementById('answer');
-  function route() {
-    if (!ans) return;
-    if (!q.who || !q.when) { ans.textContent = 'Tap one from each row.'; return; }
-    var out;
-    if (q.who === 'child') out = '<b>The Book Detective Agency.</b> Ten minutes a day, a card, a timer, a binder. <a href="https://thebookdetectiveagency.com">Open the Agency site</a> or <a href="index.html#kit-agency">read about it</a>.';
-    else if (q.who === 'me' && q.when === 'evening') out = '<b>The Hard Day Kit, $15.</b> For the evening the plan already failed. <a href="index.html#kit-hardday">Read about it and get the kit</a>.';
-    else if (q.who === 'academic') out = '<b>The Archive Kit, $19.</b> From notes to submitted draft, with sources cached where you can find them again. <a href="index.html#kit-archive">Read about it and get the kit</a>.';
-    else if (q.who === 'student' || q.when === 'school') out = '<b>The Seminar Kit, $19.</b> The reading week, the paper, the disclosure conversation. <a href="index.html#kit-seminar">Read about it and get the kit</a>.';
-    else out = '<b>The Hard Day Kit</b> is the closest fit. <a href="index.html#kit-hardday">Read about it</a>.';
-    ans.innerHTML = out;
-  }
-  document.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-q').split(':'); q[p[0]] = p[1]; document.querySelectorAll('[data-q^="' + p[0] + ':"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); route(); }); });
-  route();
-})();
-</script>
+<footer><div class="in">
+  <a href="index.html"><img src="assets/offload-logo-reversed.svg" alt="The Offload"></a>
+  <div><p>The Offload, a studio in Raleigh, North Carolina. <a href="mailto:hi@the-offload.com">hi@the-offload.com</a></p>
+  <nav aria-label="Footer"><a href="research.html">Research</a><a href="storeroom.html">Storeroom</a><a href="partners.html">Partners</a><a href="https://thebookdetectiveagency.com">The Book Detective Agency</a></nav></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

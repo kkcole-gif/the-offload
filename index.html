@@ -2,357 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Offload</title>
-<meta name="description" content="Offload is a studio in Raleigh making printable kits for the hours executive function does not cover: for neurodivergent households, children who read ahead, and students.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Offload</title>
+<meta name="description" content="The Offload makes kits for the hours executive function does not cover, for neurodivergent mothers first, and for children, students, and academics.">
 <link rel="canonical" href="https://the-offload.com/">
-<meta property="og:title" content="Offload"><meta property="og:description" content="Offload is a studio in Raleigh making printable kits for the hours executive function does not cover: for neurodivergent households, children who read ahead, and students."><meta property="og:url" content="https://the-offload.com/">
-<link rel="icon" type="image/png" href="assets/possum-face.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Libre+Franklin:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* One typeface with a temperament (Fraunces, soft and a little wonky) for everything that is read as a headline, Libre Franklin for running text. Night band hero with the day as a sideways strip and the animals at the end of it. No rail, no capitals, no mono. The dashed magnet circle from the fridge sheets is the one recurring mark. */
-:root {
-  --paper: #F3EEE6; --paper-2: #E9E2D6; --ink: #221C24; --ink-2: #4A4150; --mute: #857A8C; --rule: #D4CBD2;
-  --night: #231A2B; --night-2: #2E2338; --cream: #F3EDE4; --dust: #8F8396;
-  --plum: #3D2B4A; --teal: #1F5F68; --forest: #2F4A3E; --blush: #DDB6AF; --sage: #A9BBA9; --blush-deep: #A8605A;
-  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif; --body: 'Libre Franklin', system-ui, sans-serif;
-  --fs: 17px; --lh: 1.6; --measure: 62ch;
-}
-:root[data-size="large"] { --fs: 20px; --measure: 56ch; }
-:root[data-size="larger"] { --fs: 23px; --measure: 50ch; }
-:root[data-space="open"] { --lh: 1.95; }
-:root[data-images="off"] .pic, :root[data-images="off"] .animals { display: none; }
-*, *::before, *::after { box-sizing: border-box; }
-html { background: var(--paper); scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink-2); font-family: var(--body); font-size: var(--fs); line-height: var(--lh); -webkit-font-smoothing: antialiased; }
-a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--mute); }
-a:hover { text-decoration-color: var(--ink); }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blush-deep); outline-offset: 3px; }
-button { font: inherit; cursor: pointer; }
-p { max-width: var(--measure); margin: 0 0 1em; }
-p b { font-weight: 500; color: var(--ink); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1.08; margin: 0; text-wrap: balance; font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 72; }
-h2 { font-size: calc(var(--fs) * 2.4); margin-bottom: .5em; display: flex; align-items: center; gap: 14px; }
-h3 { font-size: calc(var(--fs) * 1.55); margin-bottom: .3em; }
-.btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 0; }
-.btn:hover { background: #000; }
-.btn.light { background: var(--cream); color: var(--night); }
-
-/* progress line */
-.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: transparent; z-index: 20; }
-.progress i { display: block; height: 100%; width: 0; background: var(--blush-deep); }
-.where { position: fixed; top: 10px; right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; color: var(--mute); background: var(--paper); padding: 4px 8px; border-radius: 999px; z-index: 20; }
-
-/* masthead */
-.mast { max-width: 1180px; margin: 0 auto; padding: 22px 24px 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wm { font-family: var(--display); font-size: 30px; color: var(--ink); text-decoration: none; font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 48; }
-.mast nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.mast nav a { font-size: 15px; text-decoration: none; color: var(--ink-2); }
-.mast nav a:hover { color: var(--ink); text-decoration: underline; }
-.rbtn { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 14px; color: var(--ink-2); }
-.rbtn[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.rpanel[hidden] { display: none; }
-.rpanel { max-width: 1180px; margin: 0 auto; padding: 0 24px 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-.rpanel button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 14px; color: var(--ink-2); }
-.rpanel button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-/* night */
-.night { background: var(--night); color: var(--cream); }
-.night-in { max-width: 1180px; margin: 0 auto; padding: 40px 24px 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr); gap: 36px; align-items: start; }
-.night h1 { color: var(--cream); font-size: clamp(38px, 5.4vw, 66px); max-width: 13ch; margin-bottom: 18px; }
-.night .lede { color: #CFC3C9; font-size: calc(var(--fs) * 1.05); max-width: 46ch; }
-.night .lede b { color: var(--cream); }
-.router { background: var(--night-2); border-radius: 18px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
-.router .qt { font-family: var(--display); font-size: 20px; color: var(--cream); }
-.router .opts { display: flex; gap: 8px; flex-wrap: wrap; }
-.router button { background: transparent; color: var(--cream); border: 1px solid rgba(243,237,228,.25); border-radius: 999px; padding: 9px 14px; font-size: 15px; }
-.router button[aria-pressed="true"] { background: var(--cream); color: var(--night); border-color: var(--cream); }
-.answer { padding-top: 6px; font-size: calc(var(--fs) * 1.02); color: var(--cream); min-height: 2.4em; }
-.answer a { color: var(--blush); text-decoration-color: var(--blush); }
-.answer b { color: var(--cream); font-weight: 500; }
-
-/* the day strip */
-.strip-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 0 0 24px; }
-.strip-lab { color: var(--dust); font-size: 14px; margin: 0 0 6px; }
-.strip { display: flex; align-items: flex-end; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0; }
-.strip::-webkit-scrollbar { height: 6px; } .strip::-webkit-scrollbar-thumb { background: rgba(243,237,228,.2); border-radius: 3px; }
-.hour { flex: 0 0 220px; scroll-snap-align: start; padding: 10px 18px 26px 0; margin-right: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 230px; text-decoration: none; color: var(--cream); }
-.hour:hover .s { color: #FFFFFF; }
-.hour .t { font-family: var(--display); font-size: 58px; line-height: 1; color: var(--cream); font-variation-settings: "SOFT" 90, "WONK" 1, "opsz" 96; letter-spacing: -.01em; }
-.hour .t small { font-size: 22px; margin-left: 4px; color: var(--dust); }
-.hour .s { font-size: 15px; color: #CFC3C9; line-height: 1.4; }
-.hour .k { margin-top: auto; font-size: 14px; color: var(--blush); }
-.hour.live .k { color: var(--sage); font-weight: 500; }
-.animals { flex: 0 0 auto; align-self: flex-end; display: flex; align-items: flex-end; padding: 0 24px 0 28px; }
-.animals img { display: block; height: 250px; width: auto; }
-.animals img + img { height: 280px; margin-left: -32px; }
-.animals img.sq { height: 150px; align-self: flex-start; margin: 0 0 0 6px; }
-
-/* body */
-.frame { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
-section { padding: 72px 0 0; }
-.kit { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; padding: 34px 36px 34px 28px; background: var(--paper-2); border-radius: 26px; margin: 44px 0 16px; position: relative; }
-.kit.field { color: #E9E1D8; }
-.kit.field h3, .kit.field .for, .kit.field p b { color: #FFFFFF; }
-.kit.field p { color: #E9E1D8; } .kit.field .spec { color: rgba(255,255,255,.62); }
-.kit.field a:not(.btn) { color: #FFFFFF; text-decoration-color: rgba(255,255,255,.5); }
-.kit.field .btn { background: #FFFFFF; color: var(--ink); }
-.kit.teal { background: var(--teal); } .kit.plum { background: var(--plum); } .kit.forest { background: var(--forest); } .kit.plum2 { background: #2E2338; } .kit.rose { background: #94524C; } .kit.animal { grid-template-columns: 280px minmax(0, 1fr); margin-top: 16px; } .kit.animal { align-items: center; } .kit.animal .pic.big { width: 280px; margin: 0; display: flex; justify-content: center; align-items: center; } .kit.animal .pic.big img { max-height: 240px; max-width: 100%; width: auto; height: auto; } .kit.animal img.tile { border-radius: 22px; max-height: 220px; } @media (max-width: 720px) { .kit.animal { grid-template-columns: 1fr; } .kit.animal .pic.big { width: 100%; } .kit.animal .pic.big img { max-height: 200px; } } .kit.rose p { color: #F6EFEA; }
-.kit .pic.big { width: 240px; margin-top: -70px; margin-bottom: -10px; overflow: visible; }
-.kit .pic.big img { filter: drop-shadow(0 18px 24px rgba(0,0,0,.25)); }
-.pic { width: 200px; max-width: 100%; overflow: hidden; }
-.pic.big { overflow: visible; }
-.pic img { display: block; width: 100%; height: auto; transform: translateY(104%); transition: transform .9s cubic-bezier(.2,.9,.25,1.15); }
-.pic.in img { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .pic img { transform: none; transition: none; } }
-.pic.up { margin-top: -22px; }
-.spec { font-size: 14px; color: var(--mute); margin: 0 0 12px; }
-.kit .for { font-family: var(--display); font-size: calc(var(--fs) * 1.2); color: var(--ink); margin-bottom: 10px; font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 24; }
-.parts { list-style: none; margin: 0; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.parts li { background: var(--paper-2); border-radius: 16px; padding: 18px 18px 16px; }
-.parts b { font-weight: 500; color: var(--ink); }
-.parts span { display: block; font-size: 15px; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
-.list { background: var(--paper-2); border-radius: 18px; padding: 22px 22px 20px; }
-.list h3 { margin-bottom: 8px; }
-.erow { display: flex; }
-.erow input { flex: 1; min-width: 0; border: 1px solid var(--rule); border-right: 0; border-radius: 999px 0 0 999px; background: #fff; padding: 11px 14px; font: inherit; font-size: 15px; color: var(--ink); }
-.erow button { background: var(--ink); color: var(--paper); border: 0; border-radius: 0 999px 999px 0; padding: 11px 16px; font-size: 15px; }
-
-/* storeroom and research */
-.store-group { margin-bottom: 36px; } .store-group h3 { margin-bottom: 4px; } .store-group .why { font-size: 15px; color: var(--mute); margin-bottom: 14px; }
-.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.item { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--ink-2); min-width: 0; }
-.item:hover { border-color: var(--ink); }
-.item b { font-weight: 500; color: var(--ink); font-size: calc(var(--fs) * .95); } .item span { font-size: 14px; line-height: 1.5; } .item .meta { font-size: 13px; color: var(--mute); }
-.disclosure { font-size: 14px; color: var(--mute); max-width: 64ch; }
-.part { background: var(--paper-2); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; max-width: 760px; } .part .n { display: none; } .part h3 { margin: 4px 0 6px; } .part p { font-size: 15px; margin: 0; }
-
-footer { margin-top: 24px; }
-.foot-in { max-width: 1180px; margin: 0 auto; padding: 22px 24px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--mute); }
-
-@media (max-width: 860px) {
-  .night-in { grid-template-columns: 1fr; }
-  .kit { grid-template-columns: 1fr !important; gap: 14px; padding: 24px 22px; margin-top: 60px; }
-  .pic { width: 150px; } .pic.up { margin-top: 0; } .kit .pic.big { width: 170px; margin-top: -70px; }
-  .two { grid-template-columns: 1fr; }
-  .hour { flex-basis: 190px; } .hour .t { font-size: 48px; }
-  .animals img { height: 190px; } .animals img + img { height: 215px; } .animals img.sq { height: 110px; }
-}
-</style>
+<meta property="og:title" content="The Offload"><meta property="og:description" content="The Offload makes kits for the hours executive function does not cover, for neurodivergent mothers first, and for children, students, and academics."><meta property="og:url" content="https://the-offload.com/"><meta property="og:image" content="https://the-offload.com/assets/share.png">
+<link rel="icon" type="image/svg+xml" href="assets/offload-icon.svg"><link rel="apple-touch-icon" href="assets/offload-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="progress" aria-hidden="true"><i></i></div><div class="where" id="where" aria-live="polite"></div>
-<header class="mast">
-  <a class="wm" href="index.html">Offload</a>
-  <nav><a href="index.html#kits" style="text-decoration:underline">Kits</a> <a href="storeroom.html">Storeroom</a> <a href="research.html">Research</a> <a href="partners.html">Partners</a> <a href="index.html#list">The list</a><button type="button" class="rbtn" id="rbtn" aria-expanded="false" aria-controls="rpanel">Reading</button></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="in">
+  <div class="mast">
+    <a class="wm" href="index.html"><img src="assets/offload-icon.svg" alt="">The Offload</a>
+    <nav aria-label="Main"><a href="index.html#kits" aria-current=page>Kits</a><a href="hard-day/index.html">The Hard Day Kit</a><a href="storeroom.html">Storeroom</a><a href="research.html">Research</a><a href="partners.html">Partners</a><a href="index.html#list">The list</a><button type="button" class="rbtn" id="rbtn" aria-expanded="false" aria-controls="rpanel">Reading</button></nav>
+  </div>
+  <div class="rpanel" id="rpanel" hidden><button type="button" data-pref="size:large">Larger text</button><button type="button" data-pref="size:larger">Largest text</button><button type="button" data-pref="space:open">More space between lines</button></div>
 </header>
-<div class="rpanel" id="rpanel" hidden>
-  <button type="button" data-pref="size:large">Larger text</button><button type="button" data-pref="size:larger">Largest text</button><button type="button" data-pref="space:open">More space between lines</button><button type="button" data-pref="images:off">Hide images</button>
+<main id="main">
+<div class="in open">
+  <div>
+    <h1>Kits for the hours executive function does not cover.</h1>
+    <p class="lede">Each kit takes one hour of the day and removes the deciding, the starting, and the stopping from it. Some pages live on your phone, some on paper. Nothing needs a subscription.</p>
+    <nav class="go" aria-label="Find your kit"><a href="#house">For you</a><a href="#child">For your child</a><a href="#kit-seminar">For a student</a><a href="#kit-archive">For an academic</a></nav>
+  </div>
+  <img class="logo" src="assets/offload-logo.svg" alt="The capitals K and C with a red caret between them and the word offload written in above" width="848" height="642">
 </div>
-<section class="night" data-name="Which kit">
-  <div class="night-in">
-    <div>
-      <h1>Kits for the hours executive function does not cover.</h1>
-      <p class="lede"><b>Each kit takes one hour of the day that goes wrong and removes the deciding, the starting, and the stopping from it.</b> Printed pages, a few things from the junk drawer, and an animal that also works nights. Nothing depends on an app or a subscription.</p>
-    </div>
-    <div class="router">
-      <div class="qt">Who is it for?</div>
-      <div class="opts"><button type="button" data-q="who:child">A child, 5 to 10</button><button type="button" data-q="who:me">Me</button><button type="button" data-q="who:student">A student</button><button type="button" data-q="who:academic">An academic</button></div>
-      <div class="qt">When does the day go wrong?</div>
-      <div class="opts"><button type="button" data-q="when:writing">At the writing</button><button type="button" data-q="when:evening">In the evening</button><button type="button" data-q="when:school">Around coursework</button></div>
-      <div class="answer" id="answer" aria-live="polite"></div>
-    </div>
-  </div>
-  <div class="strip-wrap">
-    <p class="strip-lab">A day, morning to midnight. Tap an hour.</p>
-    <div class="strip">
-      <a class="hour" href="#kit-hardday" data-hour="7:10 am"><div class="t">7:10<small>am</small></div><div class="s">The morning after a bad night.</div><div class="k">The Hard Day Kit, $15</div></a>
-      <a class="hour" href="#kit-hardday" data-hour="4:00 pm"><div class="t">4:00<small>pm</small></div><div class="s">The school emailed and you cannot open it.</div><div class="k">The Hard Day Kit, $15</div></a>
-      <a class="hour" href="#kit-hardday" data-hour="5:40 pm"><div class="t">5:40<small>pm</small></div><div class="s">No plan for dinner, no capacity to make one.</div><div class="k">The Hard Day Kit, $15</div></a>
-      <a class="hour" href="#kit-hardday" data-hour="7:15 pm"><div class="t">7:15<small>pm</small></div><div class="s">Everyone is yelling, including you.</div><div class="k">The Hard Day Kit, $15</div></a>
-      <a class="hour live" href="https://thebookdetectiveagency.com"><div class="t">7:40<small>pm</small></div><div class="s">A child who reads anything and will not write a word.</div><div class="k">The Book Detective Agency, live</div></a>
-      <a class="hour" href="#kit-hardday" data-hour="11:10 pm"><div class="t">11:10<small>pm</small></div><div class="s">The first hour with nobody in it, spent.</div><div class="k">The Hard Day Kit, $15</div></a>
-      <a class="hour" href="#kit-seminar" data-hour="week six"><div class="t">Wk 6</div><div class="s">Three readings due, one started, seminar at two.</div><div class="k">The Seminar Kit, $19</div></a>
-      <div class="animals"><img src="assets/agent-standing.png" alt="The Agent, a raccoon detective in a deerstalker"><img src="assets/possum-standing.png" alt="A possum standing upright with four babies on her back, reading a sheet of paper"><img src="assets/fox-standing.png" alt="A red fox in an oxblood scarf holding a pencil and a stack of index cards"><img class="sq" src="assets/squirrel-gliding.png" alt="A flying squirrel gliding with a letter in one hind paw"></div>
-    </div>
-  </div>
-</section>
-<main class="frame">
 
-<section id="kits" data-name="The kits">
-  <h2>The kits</h2>
-  <p><b>Five kits, each made for a different person in the house.</b> They share the same seven parts and the same rules, so a household that owns one already knows how the next one works.</p>
-
-  <div class="kit field teal" id="kit-agency">
-    <div class="pic big"><img src="assets/agent-standing.png" alt=""></div>
-    <div>
-      <h3>The Book Detective Agency</h3>
-      <div class="for">For a child, 5 to 10, who reads on their own and resists writing.</div>
-      <p class="spec">Live. $12. Sixteen letter pages. You supply a timer, a binder, and a hole punch.</p>
-      <p>Every book is a case, and every case gets a file. Ten minutes a day with a card the child draws, a sand timer the child turns, and a binder nobody else writes in. Rank rises with the number of files and is never taken away, which is why a child who erases more than she writes keeps coming back to it.</p>
-      <a class="btn" href="https://thebookdetectiveagency.com">Open the Agency</a>
-    </div>
-  </div>
-
-  <div class="kit field plum" id="kit-hardday">
-    <div class="pic big"><img src="assets/possum-standing.png" alt=""></div>
-    <div>
-      <h3>The Hard Day Kit</h3>
-      <div class="for">For you, on the evening the plan already failed.</div>
-      <p class="spec">Founding edition. $15. A phone page and two fridge sheets. Midnight Mom's Collective.</p>
-      <p>Open it at the hour that is going wrong, draw one card, and the decision is already made. The cards live on your phone and are organized by the hour, so the one for 5:40 is the one you find at 5:40. Two sheets go on the fridge, the household one and the rules, and on the back of every card, for anyone who wants it, sits the prompt that hands the rest to an AI.</p>
-      <a class="btn" href="#list" data-kit="hardday" data-buy="Get the kit · $15">Get the date</a>
-    </div>
-  </div>
-
-  <div class="kit field plum2" id="kit-library">
-    <div class="pic" style="width: 150px; justify-self: center"><img src="assets/possum-face.png" alt="" style="border-radius: 34px"></div>
-    <div>
-      <h3>The Household Library</h3>
-      <div class="for">For Hard Day Kit owners who want the AI layer.</div>
-      <p class="spec">$27. One page for the phone, made for Hard Day Kit owners. Midnight Mom's Collective.</p>
-      <p>Fill in your household once, and thirty four prompts already know it. Meals, school nights, resets, and handoffs, each prompt copied with your household at the top, so that pasting it into any AI tool you already use is the whole task.</p>
-      <a class="btn" href="#list" data-kit="library" data-buy="Get the Library · $27">Get the date</a>
-    </div>
-  </div>
-
-  <div class="kit field forest" id="kit-seminar">
-    <div class="pic big"><img src="assets/fox-motion.png" alt="A red fox in an oxblood scarf walking fast, index cards lifting off the stack in its paws"></div>
-    <div>
-      <h3>The Seminar Kit</h3>
-      <div class="for">For ADHD and autistic undergraduates and graduate students.</div>
-      <p class="spec">First edition. $19. One page for the phone.</p>
-      <p>Thirty situations from a term, the reading week, the seminar paper, and the conversation about disclosure, each with the deciding removed. Every card has a Done when line and a Too big button that cuts it to one step. Scripts for the disability office, a professor, an advisor, and a group project keep a log of who was told what, and a philosophy-of-use builder turns three questions into the paragraph a syllabus asks for. Nothing connects to Canvas, and nothing needs to.</p>
-      <a class="btn" href="#list" data-kit="seminar" data-buy="Get the kit · $19">Get the date</a>
-    </div>
-  </div>
-
-  <div class="kit field rose" id="kit-archive">
-    <div class="pic big"><img src="assets/squirrel-perched.png" alt="A southern flying squirrel sitting on the edge of a green book, one hind paw on a folded letter"></div>
-    <div>
-      <h3>The Archive Kit</h3>
-      <div class="for">For academics with ADHD, from notes to submitted draft.</div>
-      <p class="spec">First edition. $19. One page for the phone, and every part works on paper.</p>
-      <p>Cards pair a unit of the work, a source, a claim, a section, or a submission, with the next thing to do to it, and a hard day counts if one sentence gets written. Sources are cached as they are found, so the draft goes back for them instead of forty open tabs. An editorial pass writes the instructions for any AI you already use, so it asks and proposes and never drafts your prose, and scripts for co-authors, editors, chairs, and funders keep a log of who was told what.</p>
-      <a class="btn" href="#list" data-kit="archive" data-buy="Get the kit · $19">Get the date</a>
-    </div>
-  </div>
-</section>
-
-<section id="animals" data-name="The animals">
-  <h2>The animals</h2>
-  <p><b>Every kit has one, and they are the animals that work at night and are not thanked for it.</b> Each one stands for a rule the kit keeps.</p>
-  <div class="kit field teal animal">
-    <div class="pic big"><img src="assets/agent-standing.png" alt="The Agent, a raccoon detective in a deerstalker with a magnifying lens and a red case file"></div>
-    <div><h3>The Agent gets into everything and files it.</h3><p>A raccoon works at night, goes through whatever has been left out, and keeps what it finds. In the Book Detective Agency every case goes into a binder nobody corrects, and rank counts only the files in it, so a rank is never taken away.</p></div>
-  </div>
-  <div class="kit field plum animal">
-    <div class="pic big"><img src="assets/possum-resting.png" alt="The possum lying on her back with one baby asleep on her stomach"></div>
-    <div><h3>When the possum plays dead, that is a rule, not a failure.</h3><p>She is nocturnal, she carries every child at once, and when it is too much she lies down and gets up afterward. In the Hard Day Kit the one-dot card and the Fairness Clause are her on her back, and the kit says so on the page, so the household knows what it is looking at.</p></div>
-  </div>
-  <div class="kit field forest animal">
-    <div class="pic big"><img src="assets/fox-resting.png" alt="The fox asleep on a stack of library books, an index card under one paw"></div>
-    <div><h3>The fox reads everything at once, then sleeps on it.</h3><p>She is alert and a little too fast, three readings open and the seminar at two. When the week is over she sleeps on the stack. The Seminar Kit is built for both halves of that week, the sprint and the rest after it.</p></div>
-  </div>
-  <div class="kit field rose animal">
-    <div class="pic big"><img class="tile" src="assets/squirrel-resting.png" alt="The flying squirrel asleep in a plum knit pocket, a folded letter under one paw"></div>
-    <div><h3>The Archivist caches what she finds and glides back for it.</h3><p>A southern flying squirrel, native to North Carolina and out only at night. She tucks away every good source, a quote here, a page number there, and returns when the draft needs one. In the Archive Kit the two counts, sessions and sources cached, never go down, and one sentence counts on a hard day. She also carries the mail.</p></div>
-  </div>
-</section>
-
-<section id="how" data-name="How a kit is made">
-  <h2>How a kit is made</h2>
-  <p><b>Seven parts, the same in every kit, so the second one you own works like the first.</b> The studio is run by someone with ADHD, and the kits are built the way accommodation works when it works: the structure does the executive function so the person does not have to. The card removes the decision, the timer removes the stopping, the rule removes correction, and the count removes the question of whether today was good enough.</p>
-  <ul class="parts">
-    <li><div><b>Directions, and a page for whoever helps.</b><span>The front is for the person using the kit, and the back is for whoever helps them, with the research in one paragraph.</span></div></li>
-    <li><div><b>The working page.</b><span>One sheet for one sitting, with a place to mark it done, printed in quantity.</span></div></li>
-    <li><div><b>The rules and the fairness clause.</b><span>Six rules to start with, four blank lines for the house to add its own, and a clause for hard days that the user writes and everyone in the house signs.</span></div></li>
-    <li><div><b>Progress by count.</b><span>It rises with the number of sessions, never with their quality, and it never goes down.</span></div></li>
-    <li><div><b>The outside world.</b><span>Scripts and addresses for whoever is outside the house, the partner, the school, the author, the friend, with a log of who was told what.</span></div></li>
-    <li><div><b>The cards.</b><span>Four colors for four kinds of task, dots for how much capacity a card assumes, and blanks for the ones the user writes.</span></div></li>
-    <li><div><b>The research page.</b><span>Each rule links to a study by DOI, or is marked as the studio's own untested belief. <a href="research.html">The studio's research page.</a></span></div></li>
+<section class="day"><div class="in">
+  <h2>When does the day go wrong?</h2>
+  <ul class="hours">
+    <li><a href="#kit-hardday"><b>7:10<small>am</small></b><span>The morning after a bad night.</span></a></li><li><a href="#kit-hardday"><b>4:00<small>pm</small></b><span>The school emailed and you have not opened it.</span></a></li><li><a href="#kit-hardday"><b>5:40<small>pm</small></b><span>No plan for dinner, no capacity to make one.</span></a></li><li><a href="#kit-hardday"><b>7:15<small>pm</small></b><span>Everyone is yelling, including you.</span></a></li><li><a href="#kit-agency"><b>7:40<small>pm</small></b><span>A child who reads anything and will not write a word.</span></a></li><li><a href="#kit-hardday"><b>11:10<small>pm</small></b><span>The first hour with nobody in it, spent.</span></a></li>
   </ul>
-</section>
+</div></section>
 
-<section id="storeroom" data-name="The storeroom">
-  <h2>The storeroom</h2>
-  <p><b>Everything the kits use that does not come in the PDF.</b> Timers, binders, pans, fridge sheets, and the books behind the studio, each one chosen for a rating of 4.6 or higher with a large number of reviews, and grouped by the kit it belongs to.</p>
-  <a class="btn" href="storeroom.html">Open the storeroom</a>
-</section>
-
-<section id="who" data-name="Who">
-  <h2>Who</h2>
-  <div class="two">
-    <div>
-      <p><b>One person, a writing professor in Raleigh with ADHD.</b></p>
-      <p>She teaches how people learn to write, has a six year old who reads anything and writes one word, and keeps a household in which Wednesday is harder than Tuesday. The kits are built the way she needs them built and tested there before anywhere else.</p>
-      <p>Every rule in a kit links to a study on the <a href="research.html">research page</a>. The studio is independent of any institution.</p>
-    </div>
-    <div class="list" id="list">
-      <img src="assets/squirrel-gliding.png" alt="" style="display: block; width: 150px; height: auto; margin: -8px 0 6px auto">
-      <h3>The list</h3>
-      <p><b>One email when a kit ships, and one when a free expansion is ready.</b> There is no schedule, no sequence, and no welcome series.</p>
-      <form class="erow" action="BEEHIIV-EMBED-URL" method="post"><label for="email" style="position:absolute;left:-9999px">Email</label><input type="email" id="email" name="email" placeholder="your@email.com" required><button type="submit">Add me</button></form>
-    </div>
+<div id="kits">
+<section class="group vellum" id="house"><div class="in">
+  <h2>For the house</h2>
+  <p>Made for overwhelmed and neurodivergent mothers, and for whoever else is holding the evening together.</p>
+<article class="kit" id="kit-hardday">
+  <p class="marked">Dinner is <span class="ins"><em>cereal</em></span> tonight.</p>
+  <div>
+    <h3>The Hard Day Kit</h3>
+    <p class="for">For the evening when the plan has already failed.</p>
+    <p>Open it at the hour going wrong, draw one card, and the decision is already made. The twenty five cards are organized by the hour, so the one for 5:40 is the one you find at 5:40. The prompt for handing the rest to an AI sits at the bottom of the card, for anyone who wants it.</p>
+    <p class="spec">Founding edition. A phone page and two sheets for the fridge.</p>
+    <div class="buy"><p class="price">$15</p><a class="btn" href="#list" data-kit="hardday" data-buy="Get the kit">Get the date by email</a><a href="hard-day/index.html">See four of the cards</a></div>
   </div>
-</section>
+</article>
+<article class="kit" id="kit-library">
+  <p class="marked">Thirty four prompts for <span class="ins"><em>this</em></span> house.</p>
+  <div>
+    <h3>The Household Library</h3>
+    <p class="for">For Hard Day Kit owners who want the AI layer.</p>
+    <p>Fill in your household once, and every prompt already knows it. Meals, school nights, resets, and handoffs are each copied with your household at the top, so pasting is the whole task.</p>
+    <p class="spec">One page for the phone, for use with any AI tool you already have.</p>
+    <div class="buy"><p class="price">$27</p><a class="btn" href="#list" data-kit="library" data-buy="Get the Library">Get the date by email</a></div>
+  </div>
+</article>
+</div></section>
 
+<section class="group" id="child"><div class="in">
+  <h2>For a child</h2>
+<article class="kit" id="kit-agency">
+  <p class="marked">Every book gets a <span class="ins"><em>case</em></span> file.</p>
+  <div>
+    <h3>The Book Detective Agency</h3>
+    <p class="for">For a child, 5 to 10, who reads alone and resists writing.</p>
+    <p>Ten minutes a day, with a card the child draws, a sand timer the child turns, and a binder nobody else writes in. Rank rises with the number of files and is never taken away.</p>
+    <p class="spec">Sixteen letter pages to print. You supply a timer, a binder, and a hole punch.</p>
+    <div class="buy"><p class="price">$12</p><a class="btn" href="https://thebookdetectiveagency.com">Open the Agency</a></div>
+  </div>
+</article>
+</div></section>
+
+<section class="group slate" id="university"><div class="in">
+  <h2>For the university</h2>
+<article class="kit" id="kit-seminar">
+  <p class="marked">Read the <span class="ins"><em>first</em></span> page tonight.</p>
+  <div>
+    <h3>The Seminar Kit</h3>
+    <p class="for">For ADHD and autistic undergraduates and graduate students.</p>
+    <p>Thirty situations from a term, each with the deciding removed. Every card says when it is done, and a button marked Too big cuts it to one step. Scripts for the disability office, a professor, and a group project keep a log of who was told what.</p>
+    <p class="spec">First edition. One page for the phone. Nothing connects to Canvas, and nothing needs to.</p>
+    <div class="buy"><p class="price">$19</p><a class="btn" href="#list" data-kit="seminar" data-buy="Get the kit">Get the date by email</a></div>
+  </div>
+</article>
+<article class="kit" id="kit-archive">
+  <p class="marked">One <span class="ins"><em>sentence</em></span> counts.</p>
+  <div>
+    <h3>The Archive Kit</h3>
+    <p class="for">For academics with ADHD, from notes to submitted draft.</p>
+    <p>Each card pairs a unit of the work, a source, a claim, a section, or a submission, with the next thing to do to it. Sources are cached as they are found, so the draft returns to the cache and not to forty open tabs. The editorial pass asks and proposes, and it never drafts your prose.</p>
+    <p class="spec">First edition. One page for the phone, and every part works on paper.</p>
+    <div class="buy"><p class="price">$19</p><a class="btn" href="#list" data-kit="archive" data-buy="Get the kit">Get the date by email</a></div>
+  </div>
+</article>
+</div></section>
+</div>
+
+<section class="plain" id="how"><div class="in">
+  <h2>The second kit works like the first</h2>
+  <p>The card removes the decision, the timer removes the stopping, the rule removes correction, and the count removes the question of whether today was good enough. Every kit is built from the same parts.</p>
+  <dl class="parts">
+    <div><dt>The cards</dt><dd>Color marks the kind of task, and dots mark how much capacity a card assumes.</dd></div>
+    <div><dt>The working page</dt><dd>One sitting at a time, with a place to mark it done.</dd></div>
+    <div><dt>The rules and the fairness clause</dt><dd>What counts on a hard day, settled before the hard day.</dd></div>
+    <div><dt>Progress by count</dt><dd>It rises with the number of sessions, never with their quality, and it never goes down.</dd></div>
+    <div><dt>The outside world</dt><dd>Words for the partner, the school, the professor, or the editor.</dd></div>
+    <div><dt>The research</dt><dd>Each rule links to a study or is marked as the studio’s own untested belief. <a href="research.html">Read the research page.</a></dd></div>
+  </dl>
+</div></section>
+
+<section class="group vellum" id="who"><div class="in two">
+  <div>
+    <h2>Who makes them</h2>
+    <p><b>One person, a writing professor in Raleigh with ADHD.</b> The kits are built the way she needs them built. She has a six year old who reads anything and writes one word, and a household in which Wednesday is harder than Tuesday.</p>
+    <p>The studio is independent of any institution. <a href="hard-day/story.html">How the Hard Day Kit began.</a></p>
+  </div>
+  <div id="list">
+    <h2>The list</h2>
+    <p>One email when a kit ships, and one when a free expansion is ready. There is no schedule and no welcome series.</p>
+    <form class="erow"><label for="email" class="hide">Email</label><input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required><button type="submit">Add me</button></form><p class="formnote" role="status"></p>
+  </div>
+</div></section>
 </main>
-<footer><div class="foot-in"><span>Offload, a studio in Raleigh, North Carolina. hi@the-offload.com</span><span><a href="https://thebookdetectiveagency.com">The Book Detective Agency</a></span></div></footer>
-<script>
-(function () {
-  var root = document.documentElement;
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var prefs = { size: get('ol-size') || 'base', space: get('ol-space') || 'base', images: get('ol-images') || 'on' };
-  function apply() {
-    root.setAttribute('data-size', prefs.size); root.setAttribute('data-space', prefs.space); root.setAttribute('data-images', prefs.images);
-    document.querySelectorAll('[data-pref]').forEach(function (b) { var p = b.getAttribute('data-pref').split(':'); b.setAttribute('aria-pressed', prefs[p[0]] === p[1] ? 'true' : 'false'); });
-  }
-  document.querySelectorAll('[data-pref]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var p = b.getAttribute('data-pref').split(':');
-      if (p[0] === 'size') prefs.size = prefs.size === p[1] ? 'base' : p[1];
-      if (p[0] === 'space') prefs.space = prefs.space === 'open' ? 'base' : 'open';
-      if (p[0] === 'images') prefs.images = prefs.images === 'off' ? 'on' : 'off';
-      set('ol-size', prefs.size); set('ol-space', prefs.space); set('ol-images', prefs.images); apply();
-    });
-  });
-  apply();
-  var rb = document.getElementById('rbtn'), rp = document.getElementById('rpanel');
-  if (rb && rp) { rb.addEventListener('click', function () { var open = rb.getAttribute('aria-expanded') === 'true'; rb.setAttribute('aria-expanded', open ? 'false' : 'true'); rp.hidden = open; }); }
-  var secs = Array.prototype.slice.call(document.querySelectorAll('section[data-name]')), bar = document.querySelector('.progress i'), where = document.getElementById('where');
-  function mark() {
-    var h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
-    if (bar) bar.style.width = (max > 0 ? Math.min(100, sc / max * 100) : 0) + '%';
-    if (where && secs.length) { var cur = 0; secs.forEach(function (s, i) { if (s.offsetTop - 140 <= sc) cur = i; }); where.textContent = secs[cur].getAttribute('data-name') + ', ' + (cur + 1) + ' of ' + secs.length; }
-  }
-  window.addEventListener('scroll', mark, { passive: true }); mark();
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.35 });
-    document.querySelectorAll('.pic').forEach(function (p) { io.observe(p); });
-  } else { document.querySelectorAll('.pic').forEach(function (p) { p.classList.add('in'); }); }
-  var form = document.querySelector('form.erow');
-  if (form) form.addEventListener('submit', function (e) { if (form.getAttribute('action').indexOf('BEEHIIV') === 0) { e.preventDefault(); form.querySelector('button').textContent = 'List opens soon'; } });
-  document.querySelectorAll('a.hour[data-hour]').forEach(function (a) { a.addEventListener('click', function () { var inp = document.getElementById('email'); if (inp) inp.placeholder = 'your@email.com, for the ' + a.getAttribute('data-hour') + ' card'; }); });
-  var q = { who: null, when: null }, ans = document.getElementById('answer');
-  function route() {
-    if (!ans) return;
-    if (!q.who || !q.when) { ans.textContent = 'Tap one from each row.'; return; }
-    var out;
-    if (q.who === 'child') out = '<b>The Book Detective Agency.</b> Ten minutes a day, a card, a timer, a binder. <a href="https://thebookdetectiveagency.com">Open the Agency site</a> or <a href="index.html#kit-agency">read about it</a>.';
-    else if (q.who === 'me' && q.when === 'evening') out = '<b>The Hard Day Kit, $15.</b> For the evening the plan already failed. <a href="index.html#kit-hardday">Read about it and get the kit</a>.';
-    else if (q.who === 'academic') out = '<b>The Archive Kit, $19.</b> From notes to submitted draft, with sources cached where you can find them again. <a href="index.html#kit-archive">Read about it and get the kit</a>.';
-    else if (q.who === 'student' || q.when === 'school') out = '<b>The Seminar Kit, $19.</b> The reading week, the paper, the disclosure conversation. <a href="index.html#kit-seminar">Read about it and get the kit</a>.';
-    else out = '<b>The Hard Day Kit</b> is the closest fit. <a href="index.html#kit-hardday">Read about it</a>.';
-    ans.innerHTML = out;
-  }
-  document.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-q').split(':'); q[p[0]] = p[1]; document.querySelectorAll('[data-q^="' + p[0] + ':"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); route(); }); });
-  route();
-})();
-</script>
-<script src="assets/checkout.js"></script>
+<footer><div class="in">
+  <a href="index.html"><img src="assets/offload-logo-reversed.svg" alt="The Offload"></a>
+  <div><p>The Offload, a studio in Raleigh, North Carolina. <a href="mailto:hi@the-offload.com">hi@the-offload.com</a></p>
+  <nav aria-label="Footer"><a href="research.html">Research</a><a href="storeroom.html">Storeroom</a><a href="partners.html">Partners</a><a href="https://thebookdetectiveagency.com">The Book Detective Agency</a></nav></div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
