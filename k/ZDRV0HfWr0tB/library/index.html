@@ -1,4 +1,4 @@
-<!doctype html><html><head>
+<!doctype html><html lang="en"><head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>The Household Library</title>
@@ -17,7 +17,7 @@
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 640px; margin: 0 auto; padding-block: 20px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
 header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.brand { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.brand { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 h1 { font-family: var(--display); font-weight: 400; font-size: 36px; margin: 0; line-height: 1.1; }
 h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; line-height: 1.15; }
 .hour { font-family: var(--mono); font-size: 13px; color: var(--mute); }
@@ -48,19 +48,21 @@ pre.block { white-space: pre-wrap; font: 14px/1.5 var(--mono); background: var(-
 .state { font-size: 13px; color: var(--mute); }
 .group { display: flex; flex-direction: column; gap: 10px; }
 .group .gh { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px; }
-.group .cat { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.group .cat { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .c-dinner .cat { color: var(--sage); } .c-evening .cat { color: var(--blush); } .c-morning .cat { color: var(--taupe); } .c-words .cat { color: var(--fg2); } .c-good .cat { color: var(--sage); }
 details { background: var(--bg2); border-radius: 14px; padding: 0; }
 summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 summary::-webkit-details-marker { display: none; }
 summary .t { font-family: var(--display); font-size: 19px; line-height: 1.2; }
-summary .h { font-family: var(--mono); font-size: 12px; color: var(--mute); flex-shrink: 0; }
+summary .h { font-family: var(--mono); font-size: 13px; color: var(--mute); flex-shrink: 0; }
 .pbody { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
 .pbody .when { font-size: 14px; color: var(--fg2); }
 .pbody .prompt { font-size: 15px; line-height: 1.55; background: var(--bg); border-radius: 10px; padding: 12px 14px; }
 .pbody .note { font-size: 13px; color: var(--mute); }
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 9; }
 .foot { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+button, .days label, .help label { min-height: 44px; } input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; flex: none; }
+@media print { :root, :root[data-theme], :root[data-ground] { --bg: #FFFFFF; --bg2: #FFFFFF; --fg: #000000; --fg2: #222222; --mute: #444444; --line: #999999; color-scheme: light } body { background: #FFFFFF; color: #000000 } }
 </style>
 
 <div class="wrap">

@@ -1,4 +1,4 @@
-<!doctype html><html><head>
+<!doctype html><html lang="en"><head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>The Seminar Kit</title>
@@ -12,16 +12,16 @@
   --display: 'Crimson Pro', Georgia, serif; --body: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4EFE3; --bg2: #FFFFFF; --fg: #1F3029; --fg2: #3E4A44; --mute: #7D8780; --ox: #7A2E2E; --slate: #4E6272; --vellum: #8A7442; --forest: #2F5A46; --gold: #8A6A1E; --line: rgba(31,48,41,.14); color-scheme: light } }
-:root[data-theme="light"] { --bg: #F4EFE3; --bg2: #FFFFFF; --fg: #1F3029; --fg2: #3E4A44; --mute: #7D8780; --ox: #7A2E2E; --slate: #4E6272; --vellum: #8A7442; --forest: #2F5A46; --gold: #8A6A1E; --line: rgba(31,48,41,.14); color-scheme: light }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #F4EFE3; --bg2: #FFFFFF; --fg: #1F3029; --fg2: #3E4A44; --mute: #56615A; --ox: #7A2E2E; --slate: #4E6272; --vellum: #73602F; --forest: #2F5A46; --gold: #73560F; --line: rgba(31,48,41,.14); color-scheme: light } }
+:root[data-theme="light"] { --bg: #F4EFE3; --bg2: #FFFFFF; --fg: #1F3029; --fg2: #3E4A44; --mute: #56615A; --ox: #7A2E2E; --slate: #4E6272; --vellum: #73602F; --forest: #2F5A46; --gold: #73560F; --line: rgba(31,48,41,.14); color-scheme: light }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 600px; margin: 0 auto; padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.brand { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.brand { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 h1 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 0; line-height: 1.05; }
 h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0; line-height: 1.1; }
-.pilot { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ox); }
+.pilot { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ox); }
 button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ox); outline-offset: 3px; }
 .tabs { display: flex; gap: 8px; }
@@ -32,12 +32,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .row { display: flex; gap: 10px; flex-wrap: wrap; } .row > * { flex: 1 1 140px; }
 .list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .list button { text-align: left; background: transparent; color: var(--fg); border-radius: 0; border-bottom: 1px solid var(--line); padding: 13px 4px; font-size: 16px; line-height: 1.35; display: flex; gap: 12px; align-items: baseline; }
-.list .tag { flex-shrink: 0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); min-width: 68px; }
+.list .tag { flex-shrink: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); min-width: 68px; }
 .card { background: var(--bg2); border-radius: 18px; padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 16px; }
-.card .tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.card .tag { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .card h2 { font-size: 28px; }
 .sec { display: flex; flex-direction: column; gap: 5px; }
-.sec .lab { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.sec .lab { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .sec p { margin: 0; }
 .sec ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 .cant { border: 1.5px solid var(--ox); border-radius: 14px; padding: 13px 15px; } .cant .lab { color: var(--ox); } .cant p { font-size: 19px; font-weight: 500; }
@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .why { font-size: 13px; color: var(--mute); } .why a { color: var(--forest); }
 .c-ai .tag { color: var(--gold); }
 .c-reading .tag { color: var(--forest); } .c-writing .tag { color: var(--ox); } .c-words .tag { color: var(--slate); } .c-week .tag { color: var(--vellum); }
-.dots { letter-spacing: 2px; color: var(--mute); font-size: 12px; }
+.dots { letter-spacing: 2px; color: var(--mute); font-size: 13px; }
 .mark { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; } .mark button { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--fg2); padding: 11px; font-size: 14px; } .mark button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .level { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--mute); }
 .level button { background: transparent; color: var(--fg2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: 13px; }
@@ -81,6 +81,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .script label { font-size: 13px; color: var(--mute); }
 .script pre { white-space: pre-wrap; font: 15px/1.5 var(--body); background: var(--bg); border-radius: 12px; padding: 14px; margin: 0; color: var(--fg); }
 .toldlog { font-size: 14px; color: var(--fg2); border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+button, .days label, .help label { min-height: 44px; } input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; flex: none; }
+@media print { :root, :root[data-theme], :root[data-ground] { --bg: #FFFFFF; --bg2: #FFFFFF; --fg: #000000; --fg2: #222222; --mute: #444444; --line: #999999; color-scheme: light } body { background: #FFFFFF; color: #000000 } }
 </style>
 
 <div class="wrap">
@@ -389,7 +391,7 @@ document.getElementById('philCopy').addEventListener('click', function () { var 
 var list = document.getElementById('list');
 Object.keys(CAT).forEach(function (c) {
   var items = E.filter(function (e) { return e.cat === c; }); if (!items.length) return;
-  var h = document.createElement('div'); h.className = 'c-' + c; h.innerHTML = '<div class="tag" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:16px 4px 6px">' + CAT[c] + ', ' + items.length + '</div>'; list.appendChild(h);
+  var h = document.createElement('div'); h.className = 'c-' + c; h.innerHTML = '<div class="tag" style="font-size: 13px;letter-spacing:.14em;text-transform:uppercase;padding:16px 4px 6px">' + CAT[c] + ', ' + items.length + '</div>'; list.appendChild(h);
   items.forEach(function (e) { var b = document.createElement('button'); b.className = 'c-' + e.cat; b.innerHTML = '<span class="tag" style="min-width:0">' + '\u25CF'.repeat(e.dots) + '\u25CB'.repeat(3 - e.dots) + '</span><span>' + e.t + '</span>'; b.addEventListener('click', function () { open(e, 'picked'); }); list.appendChild(b); });
 });
 function open(e, how) {
@@ -436,7 +438,7 @@ var TELL = {
     { t: 'Taking the part you can finish', f: ['Part you will take', 'Date'], body: 'Hi all,\n\nI will take {Part you will take}, and I will have it in the shared folder by {Date}. Fixed tasks with dates are what I do best, so if anything changes, a message with the new task and date is the most useful thing you can send me.' } ] }
 };
 var told = []; try { told = JSON.parse(localStorage.getItem('sk-told') || '[]'); } catch (e) { told = []; }
-function drawTold() { var el = document.getElementById('toldLog'); el.innerHTML = told.length ? '<div class="lab" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Who was told what</div>' + told.slice().reverse().map(function (x) { return '<div>' + x.at.slice(0, 10) + ' · ' + x.who + ' · ' + x.t + '</div>'; }).join('') : ''; }
+function drawTold() { var el = document.getElementById('toldLog'); el.innerHTML = told.length ? '<div class="lab" style="font-size: 13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Who was told what</div>' + told.slice().reverse().map(function (x) { return '<div>' + x.at.slice(0, 10) + ' · ' + x.who + ' · ' + x.t + '</div>'; }).join('') : ''; }
 function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function drawWho(k) {
   document.querySelectorAll('#whoBtns button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); });

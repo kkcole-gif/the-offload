@@ -19,15 +19,15 @@
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 600px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px; }
 .head { background: var(--u-section); color: #FFFFFF; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))); padding: calc(18px + env(safe-area-inset-top)) 20px 18px; display: grid; grid-template-columns: 1fr; gap: 10px; align-items: end; }
-.head .brand { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.head .brand { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .head h1 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 2px 0 2px; line-height: 1.05; }
 .head .sub { font-size: 14px; opacity: .92; }
 .head img { width: 92px; height: auto; display: block; }
-.ed { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-top: 6px; }
+.ed { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-top: 6px; }
 .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .count { background: var(--bg2); border-radius: 14px; padding: 12px 14px; }
 .count b { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1; display: block; }
-.count span { font-size: 12px; color: var(--mute); letter-spacing: .06em; text-transform: uppercase; }
+.count span { font-size: 13px; color: var(--mute); letter-spacing: .06em; text-transform: uppercase; }
 h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0; line-height: 1.1; }
 h3 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0; line-height: 1.15; }
 button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
@@ -41,9 +41,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .note { font-size: 14px; color: var(--mute); margin: 0; }
 .panel { background: var(--bg2); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .card { border-radius: 18px; padding: 20px; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px; }
-.card .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.card .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .card h2 { color: #FFFFFF; font-size: 30px; }
-.card .lab { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
+.card .lab { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
 .card ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .card li { display: flex; gap: 10px; align-items: flex-start; }
 .card li input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: #FFFFFF; }
@@ -54,7 +54,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .card .toobig { align-self: flex-start; background: transparent; border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 7px 14px; font-size: 14px; }
 .timer { font-family: var(--mono); font-size: 40px; text-align: center; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.grid4 button { color: #FFFFFF; font-size: 12px; padding: 10px 4px; line-height: 1.25; border-radius: 10px; }
+.grid4 button { color: #FFFFFF; font-size: 13px; padding: 10px 4px; line-height: 1.25; border-radius: 10px; }
 label { font-size: 14px; font-weight: 500; display: block; margin-bottom: 4px; }
 input[type=text], textarea, select { width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; }
 textarea { min-height: 70px; resize: vertical; }
@@ -71,6 +71,8 @@ pre { white-space: pre-wrap; font: 14.5px/1.5 var(--body); background: var(--bg)
 .rule b { font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; }
 [hidden] { display: none !important; }
+button, .days label, .help label { min-height: 44px; } input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; flex: none; }
+@media print { :root, :root[data-theme], :root[data-ground] { --bg: #FFFFFF; --bg2: #FFFFFF; --fg: #000000; --fg2: #222222; --mute: #444444; --line: #999999; color-scheme: light } body { background: #FFFFFF; color: #000000 } }
 </style>
 </head>
 <body>
