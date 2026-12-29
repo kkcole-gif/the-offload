@@ -5,7 +5,10 @@ window.OFFLOAD = {
     hardday: '',  // The Hard Day Kit, founding edition, $15
     library: '',  // The Household Library, $27
     seminar: '',  // The Seminar Kit, $19
-    archive: ''   // The Archive Kit, $19
+    archive: '',  // The Archive Kit, $19
+    cereal: '',   // Cereal Counts coloring book download, $9.99
+    reading: '',  // The Reading Is Due Tuesday coloring book download, $9.99
+    colors: ''    // The Case of the Missing Colors coloring book download, $9.99
   },
   list: '',       // Beehiiv, Subscribe forms: the address that begins https://embeds.beehiiv.com/
   amazon: '',     // Amazon Associates tag, for example yourname-20

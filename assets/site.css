@@ -94,6 +94,7 @@ h3 { font-size: calc(var(--fs) * 1.75); margin-bottom: .3em; }
 
 /* storeroom, research, partners */
 .page { padding-block: 40px 90px; } .page h2:not(:first-child) { margin-top: 1.4em; } .page section + section { padding-top: 64px; }
+.books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; } .book img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); margin-bottom: 18px; } .book h3 { margin-bottom: 6px; }
 .store-group { margin-top: 44px; } .why { color: var(--mute); }
 .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 40px; }
 .item { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--rule); padding: 16px 0 18px; text-decoration: none; color: var(--graphite); } .item b { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; } .item:hover b { color: var(--red); } .item span { font-size: 15px; line-height: 1.5; }
@@ -107,6 +108,7 @@ footer img { display: block; width: 170px; height: auto; } footer a { color: var
 @media (max-width: 760px) {
   .in { padding-inline: 20px; }
   .open, .kit, .two, .parts { grid-template-columns: minmax(0, 1fr); } .open { gap: 36px; padding-block: 16px 56px; } .open .logo { grid-row: 1; justify-self: start; max-width: 300px; }
+  .books { grid-template-columns: minmax(0, 1fr); gap: 48px; } .book img { max-width: 360px; }
   .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); } .group, .plain { padding-block: 60px; } .kit { padding-top: 48px; gap: 18px; } .sheet { padding: 30px 22px; }
 }
 @media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } }

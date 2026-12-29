@@ -20,7 +20,7 @@
   /* checkout, partner, and Amazon links */
   all('[data-kit]').forEach(function (a) { var u = C.checkout[a.dataset.kit]; if (u) { a.href = u; a.textContent = a.dataset.buy; } });
   all('[data-affiliates]').forEach(function (a) { if (C.affiliates) { a.href = C.affiliates; a.textContent = 'Get your link'; } });
-  if (C.amazon) all('a[href*="amazon.com/dp/"]').forEach(function (a) { a.href = a.href.split('?')[0] + '?tag=' + encodeURIComponent(C.amazon); });
+  if (C.amazon) all('a[href*="amazon.com/"]').forEach(function (a) { var s = a.href.indexOf('/s?') > -1; a.href = (s ? a.href + '&' : a.href.split('?')[0] + '?') + 'tag=' + encodeURIComponent(C.amazon); });
 
   /* the email list */
   all('form.erow').forEach(function (f) {
