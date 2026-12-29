@@ -11,6 +11,6 @@ window.OFFLOAD = {
     colors: ''    // The Case of the Missing Colors coloring book download, $9.99
   },
   list: '',       // Beehiiv, Subscribe forms: the address that begins https://embeds.beehiiv.com/
-  amazon: '',     // Amazon Associates tag, for example yourname-20
+  amazon: 'theoffload-20',     // Amazon Associates tag, for example yourname-20
   affiliates: ''  // Sign-up link for the partner program
 };
