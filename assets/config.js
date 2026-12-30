@@ -7,7 +7,7 @@ window.OFFLOAD = {
     seminar: '',  // The Seminar Kit, $19
     archive: '',  // The Archive Kit, $19
     planner: '',  // The 2027 Planner, $14
-    houseset: '', // The House Set, $39
+    houseset: 'https://payhip.com/b/jFz90', // The House Set, $39
     cereal: '',   // Cereal Counts coloring book download, $9.99
     reading: '',  // The Reading Is Due Tuesday coloring book download, $9.99
     colors: ''    // The Case of the Missing Colors coloring book download, $9.99
