@@ -3,7 +3,7 @@
 window.OFFLOAD = {
   checkout: {
     hardday: 'https://payhip.com/b/sbO57',  // The Hard Day Kit, founding edition, $15
-    library: '',  // The Household Library, $27
+    library: 'https://payhip.com/b/DmxP7',  // The Household Library, $27
     seminar: '',  // The Seminar Kit, $19
     archive: '',  // The Archive Kit, $19
     planner: '',  // The 2027 Planner, $14
