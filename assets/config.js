@@ -9,7 +9,7 @@ window.OFFLOAD = {
     planner: 'https://payhip.com/b/A0uWV',  // The 2027 Planner, $14
     houseset: 'https://payhip.com/b/jFz90', // The House Set, $39
     cereal: 'https://payhip.com/b/UlykB',   // Cereal Counts coloring book download, $9.99
-    reading: '',  // The Reading Is Due Tuesday coloring book download, $9.99
+    reading: 'https://payhip.com/b/w7Ynb',  // The Reading Is Due Tuesday coloring book download, $9.99
     colors: ''    // The Case of the Missing Colors coloring book download, $9.99
   },
   list: '',       // Beehiiv, Subscribe forms: the address that begins https://embeds.beehiiv.com/
