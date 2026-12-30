@@ -6,7 +6,7 @@ window.OFFLOAD = {
     library: 'https://payhip.com/b/DmxP7',  // The Household Library, $27
     seminar: 'https://payhip.com/b/tjpXY',  // The Seminar Kit, $19
     archive: 'https://payhip.com/b/OL325',  // The Archive Kit, $19
-    planner: '',  // The 2027 Planner, $14
+    planner: 'https://payhip.com/b/A0uWV',  // The 2027 Planner, $14
     houseset: 'https://payhip.com/b/jFz90', // The House Set, $39
     cereal: '',   // Cereal Counts coloring book download, $9.99
     reading: '',  // The Reading Is Due Tuesday coloring book download, $9.99
