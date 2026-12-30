@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
 <style>
-/* Layout: one reading column, phone-first, dark-first. Part one is the Household Sheet, part two the twenty five prompts; both live on one page so the sheet is never somewhere else. */
+/* Layout: one reading column, phone-first, dark-first. Part one is the Household Sheet, part two the fifty prompts; both live on one page so the sheet is never somewhere else. */
 :root {
   --bg: #1C1A16; --bg2: #2A2722; --fg: #F5F1E9; --fg2: #D9D1C3; --mute: #A39A8B;
   --sage: #D3BC6E; --blush: #F08B82; --taupe: #A9BCD6; --line: rgba(245,241,233,.16);
@@ -59,6 +59,8 @@ summary .h { font-family: var(--mono); font-size: 13px; color: var(--mute); flex
 .pbody .when { font-size: 14px; color: var(--fg2); }
 .pbody .prompt { font-size: 15px; line-height: 1.55; background: var(--bg); border-radius: 10px; padding: 12px 14px; }
 .pbody .note { font-size: 13px; color: var(--mute); }
+#cap button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+.nowb { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; text-align: left; background: var(--bg2); color: var(--fg); border: 1px solid var(--line); padding: 12px 16px; } .nowb .t { font-family: var(--display); font-size: 19px; line-height: 1.2; } .nowb .h { font-family: var(--mono); font-size: 13px; color: var(--mute); flex-shrink: 0; }
 .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 9; }
 .foot { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 button, .days label, .help label { min-height: 44px; } input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; flex: none; }
@@ -70,7 +72,7 @@ button, .days label, .help label { min-height: 44px; } input[type="checkbox"], i
     <div><div class="brand">The Offload</div><h1>The Household Library</h1></div>
     <div class="hour">Any hour</div>
   </header>
-  <p class="lede">Thirty four prompts for the house, each one copied with your household already in it. Fill the sheet once. Then every prompt knows who lives here, which days are the hard ones, and what dinner always works. Nothing leaves this phone.</p>
+  <p class="lede">Fifty prompts for the house, each one copied with your household already in it, and with how much you have left today. Fill the sheet once. Then every prompt knows who lives here, which days are the hard ones, and what dinner always works. Nothing leaves this phone.</p>
 
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tab-sheet" aria-selected="true" aria-controls="sheet">The sheet</button>
@@ -101,7 +103,13 @@ button, .days label, .help label { min-height: 44px; } input[type="checkbox"], i
 
   <section id="prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden>
     <div style="display: flex; flex-direction: column; gap: 18px">
-      <p class="lede" style="font-size: 15px">Open a prompt, read the first line, copy it. The copy carries your household block at the top, so paste it into any AI tool as it is. The hour on the right is the hour the prompt was written for.</p>
+      <p class="lede" style="font-size: 15px">Open a prompt, read the first line, copy it. The copy carries your household block at the top, so paste it into any AI tool as it is. The hour on the right is the hour the prompt was written for, and the ones for this hour sit at the top.</p>
+      <div class="group" id="today"><div class="gh"><span class="cat">Right now</span><span class="hour" id="nowtime"></span></div>
+        <p class="lede" style="font-size: 15px">How much is left today? Your answer is added to every prompt you copy.</p>
+        <div class="row" id="cap"><button type="button" class="ghost" data-cap="1" aria-pressed="false">Nothing left</button><button type="button" class="ghost" data-cap="2" aria-pressed="false">Some</button><button type="button" class="ghost" data-cap="3" aria-pressed="false">A near-normal day</button></div>
+        <p class="lede" style="font-size: 15px">Written for this hour:</p>
+        <div id="nowlist" style="display: flex; flex-direction: column; gap: 8px"></div>
+      </div>
       <div id="groups"></div>
     </div>
   </section>
@@ -193,6 +201,22 @@ var P = [
  { c: 'room', h: 'Any hour', t: 'What I have four of', w: 'You bought the same thing again, and found the other three.', p: 'Here is a photo of [the cupboard, the shelf under the sink, the laundry shelf]. I have ADHD and I keep buying what I already own because I cannot see it. No judgment, I know. Tell me what in this photo I have more than one of, and for each, where the extras should go so they get used up: the one in use at the front at eye level, the spares behind it or one shelf down, never in another room. Then the list of things in this photo I should stop buying until a date you estimate from what I have. Then the one line I can add to my standing shopping list so this does not happen again. Nothing to buy. Nothing to throw away unless it has gone off.' },
  { c: 'room', h: 'Sunday', t: 'The closet, by what I wear', w: 'The closet cannot be opened without something falling, and getting dressed is a decision you avoid.', p: 'Here is a photo of my closet with the door open. I am not asking for a tidy closet. I am asking for one I can get dressed from in under two minutes without deciding. No judgment about the state of it. Sort what you can see into three: worn in the last month, fits and is for another season, everything else. The first group goes at eye level and front, grouped by the days I wear them if my household notes above say what the days are. The second group goes high or in a bag with the season written on it. The third goes in a bag by the door, and I do not open the bag again. Tell me the order to do it in, in sessions of fifteen minutes, and where to stop each session so the closet still closes.' },
  { c: 'room', h: 'Any hour', t: 'One thing you like looking at', w: 'The useful things are as easy as they will get. Now one thing for pleasure, placed on purpose.', p: 'Here is a photo of the room I am in during the worst hour of my day, usually [time]. I have ADHD. Everything useful in this room is as easy as it is going to get for now. I want one thing in it that is there only because I like looking at it. Tell me where in this photo my eye lands first when I walk in, and whether that spot is holding something useful, something to be moved, or nothing. If nothing, that is where the one thing goes. It must already be in the house. Name three things I might own that would do, in the order you would try them, and say what each would be replacing in my line of sight. One object. Nothing else added this week.' },
+ { c: 'dinner', h: '5:40 pm', t: "The pickup order", w: "Nobody is cooking and the question is what to order.", p: "Nobody is cooking tonight. Using who lives here and the never-suggest list in my household block, choose one takeout or delivery order for the whole house from this place: [restaurant or type]. One item per person, named by person, with one shared side. Keep the total under [amount]. Give me the order as a list I read straight into the phone or the app. No alternatives." },
+ { c: 'dinner', h: 'Sunday', t: "The grocery order, repeated", w: "The same list gets rebuilt from nothing every week.", p: "Using the dinners that always work in my household block, write the standing grocery list for this house: what gets bought every week without thinking, grouped by aisle, with quantities for the people who live here. Mark the eight items to keep as backups in the freezer or pantry for hard days. Format it so I paste it into a grocery app or a note and reuse it every week." },
+ { c: 'dinner', h: '5:40 pm', t: "Snack dinner, made respectable", w: "There is food in the house and no meal in it.", p: "Tonight is a plate of whatever is here. Here is what I have: [list]. Using who lives here in my household block, arrange it into one plate per person with something filling, something fresh if there is any, and something each person likes. Tell me what goes on each plate in one line per person. Then give me one sentence to say at the table so nobody treats it as a failure." },
+ { c: 'evening', h: '6:15 pm', t: "The homework standoff", w: "Homework has turned into a fight, and it is not yet seven.", p: "Homework has become a standoff. The assignment is [what], and the child is the one in my household block. Give me a plan for the next twenty minutes: the smallest first step said in ten words or fewer, a timer length suited to the age, what I do while the timer runs, and the sentence for stopping when the timer ends whether or not the work is finished. Then two sentences for a note to the teacher if it does not get done. No lecture on motivation." },
+ { c: 'evening', h: '7:00 pm', t: "The screen, turned off without a fight", w: "The show has to end and everyone knows what follows.", p: "Screen time has to end in ten minutes and it usually ends badly. Using the ages in my household block, write the three things I say: one at ten minutes, one at two minutes, and one at the moment it goes off, each under twelve words, the same every night. Then the one thing that happens straight after the screen so there is somewhere to go. Then the sentence for when it goes badly anyway, with no punishment in it." },
+ { c: 'evening', h: '2:00 am', t: "The sick night", w: "Somebody is sick and it is the middle of the night.", p: "It is the middle of the night and [who] is sick with [symptoms]. I am not asking for medical advice, and I will call the doctor or the nurse line for anything worrying. Using my household block, give me the logistics only: what to set beside the bed, what to cancel or move tomorrow and the two-line message for each, who takes which part of the morning, and which dinner from my list covers tomorrow night. Under one hundred words." },
+ { c: 'morning', h: '7:20 am', t: "The lost thing", w: "A shoe, a form, a water bottle, and four minutes.", p: "We are leaving in minutes and [the thing] is missing. Give me a search order for a house with the people in my household block: the five places a [thing] ends up, most likely first, one line each. Then the fallback if it is not found in three minutes, so we leave anyway. Then one sentence for where this thing lives from tonight on. Nothing else." },
+ { c: 'morning', h: '8:00 am', t: "The day with no school", w: "School is closed, work is not, and the day has no shape.", p: "School is closed today and I still have [what I must do]. Using the ages in my household block, lay out the day in blocks of forty five minutes: what the children do in each, alternating something active, something quiet, and something with a screen, using only what a house already has. Mark the two blocks where I get uninterrupted time and what makes each one hold. End with the dinner from my list. One line per block." },
+ { c: 'morning', h: '10:00 am', t: "The paperwork pile", w: "Forms, mail, and permission slips are in one stack and the stack is growing.", p: "Here is a photo or a list of the paper that has piled up: [paste or attach]. Sort it into three: needs a signature or payment with a date, needs filing, goes in recycling. For the first group give me the order to do them by deadline and the one-line action for each. Tell me which single item to do right now, in under five minutes, and stop there." },
+ { c: 'words', h: '4:00 pm', t: "The teacher conversation", w: "Something at school needs saying and you keep rewriting the first line.", p: "I need to raise [the issue] with my child’s teacher. Using my child’s name and age from my household block, write a five-sentence email: one line of thanks that is specific, the issue as I see it at home, one question about what they see at school, one request, and a time I am free to talk. Collaborative, not defensive, and no diagnosis language unless I supply it here: [optional]." },
+ { c: 'words', h: 'Any hour', t: "The no, without a reason", w: "Someone asked for your time and the answer is no.", p: "I was asked to [the request] by [who] and the answer is no. Write a two-sentence reply that declines, gives no reason, and stays warm. Then a version for someone who will ask twice. Then one line for a volunteer sign-up sheet. Do not offer an alternative unless I name one here: [optional]." },
+ { c: 'words', h: 'Any hour', t: "The appointment, in order", w: "An appointment is coming and you will forget the one thing you went for.", p: "I have an appointment with [which kind of provider] on [date] for [who]. Here is everything on my mind about it, in no order: [paste]. Turn it into a list of at most five questions, most important first, each one sentence, with the one thing I must not leave without written at the top. Add two lines for what to write down before leaving the room. Format it for a phone screen." },
+ { c: 'good', h: 'Sunday', t: "The hard-day shelf", w: "A good day, and a shelf that will matter on a bad one.", p: "Help me stock one shelf or box for hard days. Using who lives here and the dinners that always work in my household block, list what goes in it: three dinners’ worth of food that keeps, one thing per child that buys twenty quiet minutes, and three things for me. Only things a regular grocery store sells. Then the label for the front in six words or fewer, and the rule for refilling it." },
+ { c: 'good', h: 'Any hour', t: "The routine that keeps failing", w: "A routine worked for nine days and then stopped.", p: "This routine keeps falling apart: [describe it and where it breaks]. I have ADHD, so do not tell me to be consistent. Using my household block, find the step that carries too much: too many decisions, too far from where the things are, or dependent on memory. Rebuild the routine with that step removed, moved, or handed to an object or another person. Give me the new version in five lines at most, and the sign that tells me it has failed again so I adjust it without guilt." },
+ { c: 'good', h: 'Sunday', t: "The month of money dates", w: "Bills, renewals, and forms each have a date, and the dates live in your head.", p: "Here are the bills, renewals, and deadlines I know about this month: [paste, any order]. Put them in date order on one short list with the amount beside each where I gave it. Mark which ones to set to pay automatically, and which need me. Then give me one fifteen-minute block this week to do everything that needs me, as a checklist in the order to do it. No budgeting advice." },
+ { c: 'good', h: 'Any hour', t: "The sitter page", w: "Someone else is in charge of the house for a few hours.", p: "Someone else is watching the children on [date and hours]. Using my household block, write a one-page handover: who eats what and when, the bedtime in order with the two steps that matter most, what each child will try and the answer, what counts as an emergency and who to call, and where three things are kept. Leave blanks in brackets for phone numbers and addresses so I fill them in by hand. Printable, large type." },
 ];
 
 var groups = {};
@@ -203,17 +227,37 @@ Object.keys(CAT).forEach(function (c) {
   wrap.innerHTML = '<div class="gh"><span class="cat">' + CAT[c] + '</span><span class="hour">' + groups[c].length + ' prompts</span></div>';
   groups[c].forEach(function (x, i) {
     var d = document.createElement('details');
-    var id = c + i;
-    d.innerHTML = '<summary><span class="t">' + x.t + '</span><span class="h">' + x.h + '</span></summary><div class="pbody"><div class="when">' + x.w + '</div><div class="prompt" id="p-' + id + '">' + x.p + '</div><div class="row"><button type="button" class="primary" data-copy="' + id + '">Copy with my household</button><button type="button" class="ghost" data-copyplain="' + id + '">Copy the prompt only</button></div><div class="note">Replace anything in square brackets before you send it. The Room prompts want a photo pasted with them, so they need a tool you can paste a picture into. Take one, in the light the room usually has. A change to a room is worth making if it removes a step or a decision from something done daily, or if it lowers the light, the noise, or the clutter in a room used when tired. Anything else is decor, which is allowed, and goes last.</div></div>';
+    var id = c + i; x.id = id;
+    d.innerHTML = '<summary><span class="t">' + x.t + '</span><span class="h">' + x.h + '</span></summary><div class="pbody"><div class="when">' + x.w + '</div><div class="prompt" id="p-' + id + '">' + x.p + '</div><div class="row"><button type="button" class="primary" data-copy="' + id + '">Copy with my household</button><button type="button" class="ghost" data-copyplain="' + id + '">Copy the prompt only</button></div><div class="note">' + (c === 'room' ? 'Replace anything in square brackets before you send it. This prompt wants a photo pasted with it, so it needs a tool you can paste a picture into. Take one, in the light the room usually has. A change to a room is worth making if it removes a step or a decision from something done daily, or if it lowers the light, the noise, or the clutter in a room used when tired.' : 'Replace anything in square brackets before you send it.') + '</div></div>';
     wrap.appendChild(d);
   });
   g.appendChild(wrap);
 });
 g.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.copy) { var blk = get('hl-block'); var t = $('p-' + b.dataset.copy).textContent; copy((blk ? blk + '\n\n' : '') + t, blk ? 'Copied with your household' : 'Copied. Make the sheet first to include your household'); }
+  if (b.dataset.copy) { var blk = get('hl-block'); var t = $('p-' + b.dataset.copy).textContent; copy((blk ? blk + '\n\n' : '') + capLine() + t, blk ? 'Copied with your household' : 'Copied. Make the sheet first to include your household'); }
   if (b.dataset.copyplain) { copy($('p-' + b.dataset.copyplain).textContent, 'Prompt copied'); }
 });
+
+/* today: capacity and the hour */
+var CAPS = { 1: 'Today: I have nothing left. Give me one decision and the shortest answer that works. No options, no questions back.', 2: 'Today: I have some capacity. Short steps, and two options at most.', 3: 'Today: a near-normal day. A fuller plan is welcome, kept brief.' };
+function capLine() { var c = get('hl-cap'); return c && CAPS[c] ? CAPS[c] + '\n\n' : ''; }
+function paintCap() { var c = get('hl-cap') || ''; document.querySelectorAll('#cap button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cap === c ? 'true' : 'false'); }); }
+$('cap').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; set('hl-cap', get('hl-cap') === b.dataset.cap ? '' : b.dataset.cap); paintCap(); });
+paintCap();
+function mins(h) { var m = /^(\d+):(\d+) (am|pm)$/.exec(h); if (!m) return null; var x = (+m[1] % 12) * 60 + +m[2]; return m[3] === 'pm' ? x + 720 : x; }
+function now() {
+  var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), mon = ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()];
+  var timed = P.filter(function (x) { return mins(x.h) !== null; }).map(function (x) { var k = Math.abs(mins(x.h) - n); return { x: x, k: Math.min(k, 1440 - k) }; }).sort(function (a, b) { return a.k - b.k; });
+  var pick = [];
+  if (d.getDay() === 0) pick = P.filter(function (x) { return x.h === 'Sunday'; }).slice(0, 2);
+  P.forEach(function (x) { if (x.h === mon && pick.length < 3) pick.push(x); });
+  timed.forEach(function (o) { if (pick.length < 4) pick.push(o.x); });
+  var box = $('nowlist'); box.innerHTML = '';
+  pick.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nowb'; b.innerHTML = '<span class="t">' + x.t + '</span><span class="h">' + x.h + '</span>'; b.addEventListener('click', function () { var el = $('p-' + x.id).closest('details'); el.open = true; el.scrollIntoView({ block: 'start' }); }); box.appendChild(b); });
+  var hh = d.getHours() % 12 || 12, mm = ('0' + d.getMinutes()).slice(-2); $('nowtime').textContent = hh + ':' + mm + (d.getHours() < 12 ? ' am' : ' pm');
+}
+now(); setInterval(now, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) now(); });
 load();
 </script>
 
